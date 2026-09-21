@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 13, "column": 0}, "map": {"version":3,"sources":["file:///D:/RUPP/Year%203/Web%20frontend/movie%20website/movie-app/src/app/favicon.ico.mjs%20(structured%20image%20object)"],"sourcesContent":["import src from \"IMAGE\";\nexport default { src, width: 256, height: 256 }\n"],"names":["src","width","height"],"mappings":";;;;AAAA;;uCACe;IAAEA,KAAAA,0IAAG;IAAEC,OAAO;IAAKC,QAAQ;AAAI"}},
-    {"offset": {"line": 28, "column": 0}, "map": {"version":3,"sources":["file:///D:/RUPP/Year%203/Web%20frontend/movie%20website/movie-app/src/app/page.tsx"],"sourcesContent":["import { HeroBanner } from \"@/feature/movie/components/\";\r\nimport { TrendingSection } from \"@/features/movies/components/TrendingSection\";\r\nimport { HERO_MOVIE, TRENDING_MOVIES } from \"@/features/movies/data/movies.data\";\r\n\r\nexport default function HomePage() {\r\n  return (\r\n      \r\n      <main className=\"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8\">\r\n        <HeroBanner movie={HERO_MOVIE} />\r\n        <TrendingSection movies={TRENDING_MOVIES} />\r\n      </main>\r\n  );\r\n}"],"names":["HomePage","className","HeroBanner","movie","HERO_MOVIE","TrendingSection","movies","TRENDING_MOVIES"],"mappings":";;;;;;;;;;;;;;;;;;;;;;;;AAIe,SAASA;IACtB,qBAEI,8OAAC;QAAKC,WAAU;;0BACd,8OAACC;gBAAWC,OAAOC;;;;;;0BACnB,8OAACC;gBAAgBC,QAAQC;;;;;;;;;;;;AAGjC"}}]
-}
