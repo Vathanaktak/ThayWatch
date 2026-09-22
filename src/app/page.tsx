@@ -1,7 +1,12 @@
-import { HeroBanner } from "@/feature/movie/components/HeroBanner";
-import { TrendingSection } from "@/feature/movie/components/TrendingSection";
-import { HERO_MOVIE, TRENDING_MOVIES,TOP_RATED_MOVIES,COMING_SOON_MOVIES } from "@/feature/movie/mock-up";
-import {MovieSection} from "@/feature/movie/components/MovieSection";
+import { HeroBanner } from "@/feature/home/components/HeroBanner";
+import { TrendingSection } from "@/feature/home/components/TrendingSection";
+import {
+  HERO_MOVIE,
+  TRENDING_MOVIES,
+  TOP_RATED_MOVIES,
+  COMING_SOON_MOVIES,
+} from "@/feature/home/mock-up";
+import { MovieSection } from "@/feature/home/components/MovieSection";
 
 export default function HomePage() {
   return (
@@ -10,7 +15,11 @@ export default function HomePage() {
         <HeroBanner movie={HERO_MOVIE} />
         <TrendingSection movies={TRENDING_MOVIES} />
         <MovieSection title="Top Rated" movies={TOP_RATED_MOVIES} />
-        <MovieSection title="Coming Soon" movies={COMING_SOON_MOVIES} showSoonBadge />
+        <MovieSection
+          title="Coming Soon"
+          movies={COMING_SOON_MOVIES}
+          showSoonBadge
+        />
       </main>
     </div>
   );
