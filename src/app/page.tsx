@@ -1,12 +1,12 @@
-import { HeroBanner } from "@/feature/home/components/HeroBanner";
-import { TrendingSection } from "@/feature/home/components/TrendingSection";
+import { HeroBanner } from "@/features/home/components/HeroBanner";
+import { TrendingSection } from "@/features/home/components/TrendingSection";
 import {
   HERO_MOVIE,
   TRENDING_MOVIES,
   TOP_RATED_MOVIES,
   COMING_SOON_MOVIES,
-} from "@/feature/home/mock-up";
-import { MovieSection } from "@/feature/home/components/MovieSection";
+} from "@/features/home/mock-up";
+import { MovieSection } from "@/features/home/components/MovieSection";
 
 export default function HomePage() {
   return (

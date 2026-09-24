@@ -1,6 +1,6 @@
 import { AuthLayout } from "@/components/layout/AuthLayout";
-import { RegisterForm } from "@/feature/auth/components/RegisterForm";
-import { BrandHeader } from "@/feature/auth/components/BrandHeader";
+import { RegisterForm } from "@/features/auth/components/RegisterForm";
+import { BrandHeader } from "@/features/auth/components/BrandHeader";
 export const metadata = {
   title: "Create Account | CineVerse",
   description: "Sign up for a CineVerse account",

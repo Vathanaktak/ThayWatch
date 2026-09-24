@@ -1,5 +1,5 @@
 import { Star } from "lucide-react";
-import { Movie } from "@/feature/home/type";
+import { Movie } from "@/features/home/type";
 
 interface MovieCardProps {
   movie: Movie;

@@ -5,7 +5,16 @@ import { Search, SlidersHorizontal, Sun, Moon } from "lucide-react";
 import { useState, useEffect } from "react";
 
 export function Navbar() {
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(() => {
+    if (typeof window === "undefined") return false;
+
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark" || savedTheme === "light") {
+      return savedTheme === "dark";
+    }
+
+    return document.documentElement.classList.contains("dark");
+  });
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");

@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import React, { useEffect, useState } from 'react';
-import { MovieFilterBar } from '@/feature/movies/components/MovieFilterBar';
-import { MovieGrid } from '@/feature/movies/components/MovieGrid';
-import { MoviePagination } from '@/feature/movies/components/MoivePagination';
-import { useMoviesFilter } from '@/feature/movies/hooks/useMoviesFilter';
-import { INITIAL_MOVIES } from '@/feature/movies/data';
-import { Movie } from '@/feature/movies/types';
-import MovieDetailPage from '@/feature/movies/components/movieDetail/components/MovieDetailPage';
-import { MovieDetail } from '@/feature/movies/components/movieDetail/types';
+import React, { useEffect, useState } from "react";
+import { MovieFilterBar } from "@/features/movies/components/MovieFilterBar";
+import { MovieGrid } from "@/features/movies/components/MovieGrid";
+import { MoviePagination } from "@/features/movies/components/MoivePagination";
+import { useMoviesFilter } from "@/features/movies/hooks/useMoviesFilter";
+import { INITIAL_MOVIES } from "@/features/movies/data";
+import { Movie } from "@/features/movies/types";
+import MovieDetailPage from "@/features/movies/components/movieDetail/components/MovieDetailPage";
+import { MovieDetail } from "@/features/movies/components/movieDetail/types";
 
 export default function CineVerseApp() {
   const [isDark, setIsDark] = useState(true);
@@ -16,11 +16,15 @@ export default function CineVerseApp() {
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
 
   useEffect(() => {
-    const syncTheme = () => setIsDark(document.documentElement.classList.contains('dark'));
+    const syncTheme = () =>
+      setIsDark(document.documentElement.classList.contains("dark"));
     syncTheme();
 
     const observer = new MutationObserver(syncTheme);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
 
     return () => observer.disconnect();
   }, []);
@@ -49,13 +53,15 @@ export default function CineVerseApp() {
 
   const toggleFavorite = (movieId: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    setFavorites(prev =>
-      prev.includes(movieId) ? prev.filter(id => id !== movieId) : [...prev, movieId]
+    setFavorites((prev) =>
+      prev.includes(movieId)
+        ? prev.filter((id) => id !== movieId)
+        : [...prev, movieId],
     );
   };
 
   const themeClasses =
-    'bg-slate-50 text-slate-900 dark:bg-[#0a0a0c] dark:text-slate-100 selection:bg-amber-400 selection:text-amber-950 dark:selection:bg-amber-500/30 dark:selection:text-amber-300';
+    "bg-slate-50 text-slate-900 dark:bg-[#0a0a0c] dark:text-slate-100 selection:bg-amber-400 selection:text-amber-950 dark:selection:bg-amber-500/30 dark:selection:text-amber-300";
 
   const mapMovieToDetail = (movie: Movie): MovieDetail => ({
     id: movie.id,
@@ -95,7 +101,9 @@ export default function CineVerseApp() {
   }
 
   return (
-    <div className={`min-h-screen font-sans transition-colors duration-300 ${themeClasses}`}>
+    <div
+      className={`min-h-screen font-sans transition-colors duration-300 ${themeClasses}`}
+    >
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-slate-800/40 gap-4">
           <div>
@@ -105,17 +113,30 @@ export default function CineVerseApp() {
                 {filteredMovies.length} films found
               </span>
             </h1>
-            <p className={`mt-1 text-sm ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
-              Discover, filter, and review top cinematic blockbusters and independent masterpieces.
+            <p
+              className={`mt-1 text-sm ${isDark ? "text-slate-400" : "text-slate-600"}`}
+            >
+              Discover, filter, and review top cinematic blockbusters and
+              independent masterpieces.
             </p>
           </div>
 
           <div className="flex items-center space-x-4 text-xs">
-            <div className={`px-3 py-1.5 rounded-lg border ${isDark ? 'bg-slate-900/60 border-slate-800 text-slate-300' : 'bg-white border-slate-200 text-slate-700'}`}>
-              <span className="text-slate-500">Bookmarks:</span> <span className="font-bold text-amber-400">{favorites.length}</span>
+            <div
+              className={`px-3 py-1.5 rounded-lg border ${isDark ? "bg-slate-900/60 border-slate-800 text-slate-300" : "bg-white border-slate-200 text-slate-700"}`}
+            >
+              <span className="text-slate-500">Bookmarks:</span>{" "}
+              <span className="font-bold text-amber-400">
+                {favorites.length}
+              </span>
             </div>
-            <div className={`px-3 py-1.5 rounded-lg border ${isDark ? 'bg-slate-900/60 border-slate-800 text-slate-300' : 'bg-white border-slate-200 text-slate-700'}`}>
-              <span className="text-slate-500">Total Database:</span> <span className="font-bold text-amber-400">{moviesList.length}</span>
+            <div
+              className={`px-3 py-1.5 rounded-lg border ${isDark ? "bg-slate-900/60 border-slate-800 text-slate-300" : "bg-white border-slate-200 text-slate-700"}`}
+            >
+              <span className="text-slate-500">Total Database:</span>{" "}
+              <span className="font-bold text-amber-400">
+                {moviesList.length}
+              </span>
             </div>
           </div>
         </div>

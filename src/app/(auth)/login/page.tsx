@@ -1,6 +1,6 @@
 import { AuthLayout } from "@/components/layout/AuthLayout";
-import { BrandHeader } from "@/feature/auth/components/BrandHeader";
-import { LoginForm } from "@/feature/auth/components/login";
+import { BrandHeader } from "@/features/auth/components/BrandHeader";
+import { LoginForm } from "@/features/auth/components/login";
 
 export const metadata = {
   title: "Sign In | CineVerse",

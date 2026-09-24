@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Movie } from "@/feature/home/type";
+import { Movie } from "@/features/home/type";
 import { MovieCard } from "./MovieCard";
 
 interface TrendingSectionProps {

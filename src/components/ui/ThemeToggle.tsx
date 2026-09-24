@@ -4,11 +4,21 @@ import { useEffect, useState } from "react";
 import { Sun, Moon } from "lucide-react";
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">(() => {
+    if (typeof window === "undefined") return "light";
+
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem("theme") as "dark" | "light" | null;
+    if (savedTheme === "dark" || savedTheme === "light") {
+      return savedTheme;
+    }
+
+    return root.classList.contains("dark") ? "dark" : "light";
+  });
 
   useEffect(() => {
     const savedTheme =
-      (localStorage.getItem("theme") as "dark" | "light") || "dark";
+      (localStorage.getItem("theme") as "dark" | "light") || null;
     const prefersDark = window.matchMedia(
       "(prefers-color-scheme: dark)",
     ).matches;
