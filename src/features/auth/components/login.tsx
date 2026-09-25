@@ -8,8 +8,15 @@ import { useLogin } from "../hooks/useLogin";
 import { DemoUserBanner } from "./DemoUserBanner";
 
 export function LoginForm() {
-  const { form, onSubmit, isSubmitting, serverError, loginAsDemoUser } =
-    useLogin();
+  const {
+    form,
+    onSubmit,
+    isSubmitting,
+    serverError,
+    loginAsDemoUser,
+    fillDemoAccount,
+    demoAccounts,
+  } = useLogin();
   const {
     register,
     formState: { errors },
@@ -80,7 +87,12 @@ export function LoginForm() {
         </p>
       </form>
 
-      <DemoUserBanner onDemoClick={loginAsDemoUser} disabled={isSubmitting} />
+      <DemoUserBanner
+        onDemoClick={loginAsDemoUser}
+        onSelectAccount={fillDemoAccount}
+        accounts={demoAccounts}
+        disabled={isSubmitting}
+      />
     </motion.div>
   );
 }

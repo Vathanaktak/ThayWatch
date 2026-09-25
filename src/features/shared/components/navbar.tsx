@@ -1,10 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { Search, SlidersHorizontal, Sun, Moon } from "lucide-react";
 import { useState, useEffect } from "react";
+import { clearStoredUser, getStoredUser } from "@/features/auth/hooks/useLogin";
 
 export function Navbar() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const [user, setUser] = useState(() => getStoredUser());
   const [isDark, setIsDark] = useState(() => {
     if (typeof window === "undefined") return false;
 
@@ -17,6 +22,7 @@ export function Navbar() {
   });
 
   useEffect(() => {
+    const syncUser = () => setUser(getStoredUser());
     const savedTheme = localStorage.getItem("theme");
     const prefersDark = window.matchMedia(
       "(prefers-color-scheme: dark)",
@@ -25,6 +31,15 @@ export function Navbar() {
 
     setIsDark(currentTheme);
     document.documentElement.classList.toggle("dark", currentTheme);
+    syncUser();
+
+    window.addEventListener("storage", syncUser);
+    window.addEventListener("cineverse-session-changed", syncUser);
+
+    return () => {
+      window.removeEventListener("storage", syncUser);
+      window.removeEventListener("cineverse-session-changed", syncUser);
+    };
   }, []);
 
   const toggleTheme = () => {
@@ -32,6 +47,25 @@ export function Navbar() {
     setIsDark(nextTheme);
     document.documentElement.classList.toggle("dark", nextTheme);
     localStorage.setItem("theme", nextTheme ? "dark" : "light");
+  };
+
+  const navItems = [
+    { href: "/", label: "Home" },
+    { href: "/movies", label: "Movies" },
+    { href: "/genres", label: "Genres" },
+    { href: "/actors", label: "Actors" },
+    { href: "/watchlist", label: "Watchlist" },
+  ];
+
+  const isActiveLink = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
+  const handleLogout = () => {
+    clearStoredUser();
+    setUser(null);
+    router.push("/");
   };
 
   return (
@@ -47,36 +81,23 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-400">
-          <Link
-            href="/"
-            className="text-amber-500 dark:text-amber-400 font-semibold"
-          >
-            Home
-          </Link>
-          <Link
-            href="/movies"
-            className="hover:text-slate-900 dark:hover:text-white transition-colors"
-          >
-            Movies
-          </Link>
-          <Link
-            href="/genres"
-            className="hover:text-slate-900 dark:hover:text-white transition-colors"
-          >
-            Genres
-          </Link>
-          <Link
-            href="/actors"
-            className="hover:text-slate-900 dark:hover:text-white transition-colors"
-          >
-            Actors
-          </Link>
-          <Link
-            href="/watchlist"
-            className="hover:text-slate-900 dark:hover:text-white transition-colors"
-          >
-            Watchlist
-          </Link>
+          {navItems.map(({ href, label }) => {
+            const active = isActiveLink(href);
+
+            return (
+              <Link
+                key={href}
+                href={href}
+                className={
+                  active
+                    ? "text-amber-500 dark:text-amber-400 font-semibold"
+                    : "hover:text-slate-900 dark:hover:text-white transition-colors"
+                }
+              >
+                {label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-3">
@@ -99,12 +120,38 @@ export function Navbar() {
             )}
           </button>
 
-          <Link
-            href="/login"
-            className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors"
-          >
-            Sign In
-          </Link>
+          {user ? (
+            <div className="flex items-center gap-3">
+              <Link
+                href="/profiles"
+                className="flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-2 py-1.5 text-slate-700 shadow-sm transition-colors hover:border-amber-400 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200"
+              >
+                <img
+                  src={user.avatar}
+                  alt={user.name}
+                  className="h-8 w-8 rounded-full object-cover ring-2 ring-amber-400/80"
+                />
+                <span className="hidden sm:inline text-sm font-semibold">
+                  {user.name.split(" ")[0]}
+                </span>
+              </Link>
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                Logout
+              </button>
+            </div>
+          ) : (
+            <Link
+              href="/login"
+              className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors"
+            >
+              Sign In
+            </Link>
+          )}
         </div>
       </div>
     </header>

@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Movie } from "@/types/movie";
+import { useState, useEffect, type MouseEvent } from "react";
+import type { Movie } from "../types";
 
 export function useWatchlist() {
   const [watchlist, setWatchlist] = useState<Movie[]>([]);
@@ -26,7 +26,7 @@ export function useWatchlist() {
     localStorage.setItem("cineverse_watchlist", JSON.stringify(movies));
   };
 
-  const toggleFavorite = (movie: Movie, e?: React.MouseEvent) => {
+  const toggleFavorite = (movie: Movie, e?: MouseEvent) => {
     if (e) e.stopPropagation();
     const exists = watchlistIds.includes(movie.id);
     const updated = exists
