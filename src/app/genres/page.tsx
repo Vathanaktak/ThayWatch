@@ -145,7 +145,7 @@ export default function GenresPage() {
 
         {/* Modal: View Films within Selected Genre */}
         <GenreDetailModal
-          genre={selectedGenre}
+          genre={genres.find((g) => g.id === selectedGenre?.id) || selectedGenre}
           onClose={() => setSelectedGenre(null)}
           onAddFilmToGenre={handleAddFilmToGenre}
         />

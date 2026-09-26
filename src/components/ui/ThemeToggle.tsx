@@ -2,21 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { Sun, Moon } from "lucide-react";
+import { executeThemeTransition } from "@/features/shared/utils/themeTransition";
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
-    if (typeof window === "undefined") return "light";
-
-    const root = document.documentElement;
-    const savedTheme = localStorage.getItem("theme") as "dark" | "light" | null;
-    if (savedTheme === "dark" || savedTheme === "light") {
-      return savedTheme;
-    }
-
-    return root.classList.contains("dark") ? "dark" : "light";
-  });
+  const [mounted, setMounted] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">("light");
 
   useEffect(() => {
+    setMounted(true);
     const savedTheme =
       (localStorage.getItem("theme") as "dark" | "light") || null;
     const prefersDark = window.matchMedia(
@@ -33,13 +26,14 @@ export function ThemeToggle() {
     document.documentElement.classList.toggle("dark", nextTheme === "dark");
   }, []);
 
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-
-  const toggleTheme = () =>
-    setTheme((current) => (current === "dark" ? "light" : "dark"));
+  const toggleTheme = (e: React.MouseEvent<HTMLButtonElement>) => {
+    executeThemeTransition(e, () => {
+      const nextTheme = theme === "dark" ? "light" : "dark";
+      setTheme(nextTheme);
+      document.documentElement.classList.toggle("dark", nextTheme === "dark");
+      localStorage.setItem("theme", nextTheme);
+    });
+  };
 
   return (
     <button
@@ -48,7 +42,7 @@ export function ThemeToggle() {
       aria-label="Toggle visual theme"
       className="p-2.5 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-800/60 dark:text-slate-300 hover:text-amber-400 transition-colors"
     >
-      {theme === "dark" ? (
+      {mounted && theme === "dark" ? (
         <Sun className="w-4 h-4" />
       ) : (
         <Moon className="w-4 h-4" />

@@ -1,17 +1,79 @@
-import {Movie} from "./type";
+import { Movie } from "./type";
 
-export const HERO_MOVIE: Movie = {
-  id: "hero-1",
-  title: "Shadow Protocol",
-  year: 2024,
-  duration: "2h 11m",
-  rating: 8.1,
-  genres: ["Thriller", "Action"],
-  synopsis:
-    "A former intelligence operative uncovers a global conspiracy that reaches the highest levels of power. With every ally suspect, she must navigate a world of shadows where trust is the most lethal weapon.",
-  posterUrl: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=600&auto=format&fit=crop",
-  backdropUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1600&auto=format&fit=crop",
-};
+export const FEATURED_HERO_MOVIES: Movie[] = [
+  {
+    id: "hero-1",
+    title: "Shadow Protocol",
+    year: 2024,
+    duration: "2h 11m",
+    rating: 8.1,
+    genres: ["Thriller", "Action"],
+    synopsis:
+      "A former intelligence operative uncovers a global conspiracy that reaches the highest levels of power. With every ally suspect, she must navigate a world of shadows where trust is the most lethal weapon.",
+    posterUrl:
+      "https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=600&auto=format&fit=crop",
+    backdropUrl:
+      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1600&auto=format&fit=crop",
+  },
+  {
+    id: "hero-2",
+    title: "Stellar Requiem",
+    year: 2024,
+    duration: "2h 45m",
+    rating: 8.7,
+    genres: ["Sci-Fi", "Adventure"],
+    synopsis:
+      "A deep-space expedition to the edge of a dying galaxy unveils secrets that could either save humanity or shatter reality itself.",
+    posterUrl:
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=600&auto=format&fit=crop",
+    backdropUrl:
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1600&auto=format&fit=crop",
+  },
+  {
+    id: "hero-3",
+    title: "The Wandering Glass",
+    year: 2023,
+    duration: "2h 05m",
+    rating: 8.9,
+    genres: ["Fantasy", "Mystery"],
+    synopsis:
+      "An ancient mirror found in a subterranean vault opens portals to forgotten realms and lost memories.",
+    posterUrl:
+      "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=600&auto=format&fit=crop",
+    backdropUrl:
+      "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=1600&auto=format&fit=crop",
+  },
+  {
+    id: "hero-4",
+    title: "Crimson Harbinger",
+    year: 2024,
+    duration: "2h 20m",
+    rating: 8.4,
+    genres: ["Thriller", "Cyberpunk"],
+    synopsis:
+      "Detectives race against time as a mysterious figure leaves cryptic technological puzzles across a neon-lit metropolis.",
+    posterUrl:
+      "https://images.unsplash.com/photo-1514539079130-25950c84af65?q=80&w=600&auto=format&fit=crop",
+    backdropUrl:
+      "https://images.unsplash.com/photo-1514539079130-25950c84af65?q=80&w=1600&auto=format&fit=crop",
+  },
+  {
+    id: "hero-5",
+    title: "Quantum Fracture",
+    year: 2023,
+    duration: "1h 58m",
+    rating: 8.2,
+    genres: ["Sci-Fi", "Action"],
+    synopsis:
+      "When a particle accelerator test tears alternate realities open, a group of scientists must stabilize the rift before timeline collapse.",
+    posterUrl:
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop",
+    backdropUrl:
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1600&auto=format&fit=crop",
+  },
+];
+
+export const HERO_MOVIE: Movie = FEATURED_HERO_MOVIES[0];
 
 export const TRENDING_MOVIES: Movie[] = [
   {

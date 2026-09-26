@@ -4,24 +4,35 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Search, SlidersHorizontal, Sun, Moon } from "lucide-react";
 import { useState, useEffect } from "react";
-import { clearStoredUser, getStoredUser } from "@/features/auth/hooks/useLogin";
+import {
+  clearStoredUser,
+  getStoredUser,
+  type DemoAccount,
+} from "@/features/auth/hooks/useLogin";
+import { SearchModal } from "./SearchModal";
+import { executeThemeTransition } from "../utils/themeTransition";
 
 export function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
-  const [user, setUser] = useState(() => getStoredUser());
-  const [isDark, setIsDark] = useState(() => {
-    if (typeof window === "undefined") return false;
-
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme === "dark" || savedTheme === "light") {
-      return savedTheme === "dark";
-    }
-
-    return document.documentElement.classList.contains("dark");
-  });
+  const [mounted, setMounted] = useState(false);
+  const [user, setUser] = useState<DemoAccount | null>(null);
+  const [isDark, setIsDark] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setIsSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  useEffect(() => {
+    setMounted(true);
     const syncUser = () => setUser(getStoredUser());
     const savedTheme = localStorage.getItem("theme");
     const prefersDark = window.matchMedia(
@@ -42,11 +53,13 @@ export function Navbar() {
     };
   }, []);
 
-  const toggleTheme = () => {
-    const nextTheme = !isDark;
-    setIsDark(nextTheme);
-    document.documentElement.classList.toggle("dark", nextTheme);
-    localStorage.setItem("theme", nextTheme ? "dark" : "light");
+  const toggleTheme = (e: React.MouseEvent<HTMLButtonElement>) => {
+    executeThemeTransition(e, () => {
+      const nextTheme = !isDark;
+      setIsDark(nextTheme);
+      document.documentElement.classList.toggle("dark", nextTheme);
+      localStorage.setItem("theme", nextTheme ? "dark" : "light");
+    });
   };
 
   const navItems = [
@@ -101,7 +114,13 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <button className="p-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+          <button
+            type="button"
+            onClick={() => setIsSearchOpen(true)}
+            className="p-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+            title="Search (Ctrl+K)"
+            aria-label="Open search dialog"
+          >
             <Search className="w-4 h-4" />
           </button>
           <button className="p-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
@@ -113,14 +132,14 @@ export function Navbar() {
             className="p-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
             title="Toggle theme"
           >
-            {isDark ? (
+            {mounted && isDark ? (
               <Sun className="w-4 h-4" />
             ) : (
               <Moon className="w-4 h-4" />
             )}
           </button>
 
-          {user ? (
+          {mounted && user ? (
             <div className="flex items-center gap-3">
               <Link
                 href="/profiles"
@@ -154,6 +173,11 @@ export function Navbar() {
           )}
         </div>
       </div>
+
+      <SearchModal
+        isOpen={isSearchOpen}
+        onClose={() => setIsSearchOpen(false)}
+      />
     </header>
   );
 }

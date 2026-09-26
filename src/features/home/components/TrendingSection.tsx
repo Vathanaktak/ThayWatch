@@ -1,3 +1,6 @@
+"use client";
+
+import { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Movie } from "@/features/home/type";
 import { MovieCard } from "./MovieCard";
@@ -7,6 +10,15 @@ interface TrendingSectionProps {
 }
 
 export function TrendingSection({ movies }: TrendingSectionProps) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const handleScroll = (direction: "left" | "right") => {
+    if (scrollRef.current) {
+      const offset = direction === "left" ? -450 : 450;
+      scrollRef.current.scrollBy({ left: offset, behavior: "smooth" });
+    }
+  };
+
   return (
     <section className="space-y-4">
       {/* Section Header */}
@@ -23,10 +35,20 @@ export function TrendingSection({ movies }: TrendingSectionProps) {
             View All →
           </button>
           <div className="flex items-center gap-1">
-            <button className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+            <button
+              type="button"
+              onClick={() => handleScroll("left")}
+              className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+              aria-label="Scroll left"
+            >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <button className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+            <button
+              type="button"
+              onClick={() => handleScroll("right")}
+              className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+              aria-label="Scroll right"
+            >
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
@@ -34,9 +56,16 @@ export function TrendingSection({ movies }: TrendingSectionProps) {
       </div>
 
       {/* Horizontal Carousel */}
-      <div className="flex items-center gap-4 overflow-x-auto pb-4 scrollbar-none">
+      <div
+        ref={scrollRef}
+        className="flex items-center gap-4 overflow-x-auto pb-4 scroll-smooth scrollbar-none"
+      >
         {movies.map((movie) => (
-          <MovieCard key={movie.id} movie={movie} />
+          <MovieCard
+            key={movie.id}
+            movie={movie}
+            className="w-36 sm:w-44 shrink-0"
+          />
         ))}
       </div>
     </section>

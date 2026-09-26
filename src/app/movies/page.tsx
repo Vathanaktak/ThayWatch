@@ -51,13 +51,51 @@ export default function CineVerseApp() {
     paginatedMovies,
   } = useMoviesFilter(INITIAL_MOVIES);
 
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("cineverse_watchlist");
+      if (raw) {
+        const list = JSON.parse(raw);
+        setFavorites(list.map((m: { id: string }) => m.id));
+      }
+    } catch {}
+  }, []);
+
   const toggleFavorite = (movieId: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    setFavorites((prev) =>
-      prev.includes(movieId)
-        ? prev.filter((id) => id !== movieId)
-        : [...prev, movieId],
-    );
+    const movie = moviesList.find((m) => m.id === movieId);
+    try {
+      const raw = localStorage.getItem("cineverse_watchlist");
+      const list = raw ? JSON.parse(raw) : [];
+      const exists = favorites.includes(movieId);
+      let updated;
+      if (exists) {
+        updated = list.filter((m: { id: string }) => m.id !== movieId);
+        setFavorites((prev) => prev.filter((id) => id !== movieId));
+      } else {
+        if (movie) {
+          updated = [
+            ...list,
+            {
+              id: movie.id,
+              title: movie.title,
+              year: movie.year,
+              rating: movie.rating,
+              genre: movie.genre,
+              posterUrl: movie.posterUrl,
+              overview: movie.synopsis,
+              director: movie.director,
+            },
+          ];
+        } else {
+          updated = list;
+        }
+        setFavorites((prev) => [...prev, movieId]);
+      }
+      localStorage.setItem("cineverse_watchlist", JSON.stringify(updated));
+      window.dispatchEvent(new Event("storage"));
+      window.dispatchEvent(new Event("cineverse-session-changed"));
+    } catch {}
   };
 
   const themeClasses =
