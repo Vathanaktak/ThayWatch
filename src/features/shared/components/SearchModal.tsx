@@ -20,7 +20,13 @@ import { INITIAL_MOVIES } from "@/features/movies/data";
 import { INITIAL_GENRES } from "@/features/genres/data";
 import { MOCK_ACTORS } from "@/features/actors/service";
 
-export type SearchCategory = "all" | "pages" | "movies" | "genres" | "actors" | "watchlist";
+export type SearchCategory =
+  | "all"
+  | "pages"
+  | "movies"
+  | "genres"
+  | "actors"
+  | "watchlist";
 
 export interface SearchResultItem {
   id: string;
@@ -48,14 +54,20 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const [activeCategory, setActiveCategory] = useState<SearchCategory>("all");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [savedWatchlist, setSavedWatchlist] = useState<
-    Array<{ id: string; title: string; genre?: string; year?: number; posterUrl?: string }>
+    Array<{
+      id: string;
+      title: string;
+      genre?: string;
+      year?: number;
+      posterUrl?: string;
+    }>
   >([]);
 
   // Load user's saved watchlist from localStorage when modal opens
   useEffect(() => {
     if (!isOpen) return;
     try {
-      const stored = localStorage.getItem("cineverse_watchlist");
+      const stored = localStorage.getItem("ThayWatch_watchlist");
       if (stored) {
         setSavedWatchlist(JSON.parse(stored));
       }
@@ -109,7 +121,8 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         href: "/",
         icon: Home,
         badge: "Page",
-        badgeStyle: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20",
+        badgeStyle:
+          "bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20",
       },
       {
         id: "nav-movies",
@@ -119,27 +132,32 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         href: "/movies",
         icon: Film,
         badge: "Page",
-        badgeStyle: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20",
+        badgeStyle:
+          "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20",
       },
       {
         id: "nav-genres",
         category: "pages",
         title: "Genres",
-        subtitle: "Browse movies grouped by Action, Sci-Fi, Drama, Fantasy & more",
+        subtitle:
+          "Browse movies grouped by Action, Sci-Fi, Drama, Fantasy & more",
         href: "/genres",
         icon: Clapperboard,
         badge: "Page",
-        badgeStyle: "bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20",
+        badgeStyle:
+          "bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20",
       },
       {
         id: "nav-actors",
         category: "pages",
         title: "Actors",
-        subtitle: "Meet directors & actors, read biographies & explore filmographies",
+        subtitle:
+          "Meet directors & actors, read biographies & explore filmographies",
         href: "/actors",
         icon: Users,
         badge: "Page",
-        badgeStyle: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20",
+        badgeStyle:
+          "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20",
       },
       {
         id: "nav-watchlist",
@@ -149,7 +167,8 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         href: "/watchlist",
         icon: Bookmark,
         badge: "Page",
-        badgeStyle: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20",
+        badgeStyle:
+          "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20",
       },
     ],
     [],
@@ -168,7 +187,8 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         rating: movie.rating,
         year: movie.year,
         badge: "Movie",
-        badgeStyle: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20",
+        badgeStyle:
+          "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20",
       })),
     [],
   );
@@ -184,7 +204,8 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         href: "/genres",
         icon: Clapperboard,
         badge: "Genre",
-        badgeStyle: "bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20",
+        badgeStyle:
+          "bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20",
       })),
     [],
   );
@@ -200,7 +221,8 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         href: `/actors/${actor.id}`,
         image: actor.avatarUrl,
         badge: "Actor",
-        badgeStyle: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20",
+        badgeStyle:
+          "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20",
       })),
     [],
   );
@@ -216,7 +238,8 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         href: "/watchlist",
         image: m.posterUrl,
         badge: "Watchlist",
-        badgeStyle: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20",
+        badgeStyle:
+          "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20",
       })),
     [savedWatchlist],
   );
@@ -248,7 +271,15 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
       return titleMatch || subtitleMatch || categoryMatch;
     });
-  }, [query, activeCategory, corePages, movieItems, genreItems, actorItems, watchlistItems]);
+  }, [
+    query,
+    activeCategory,
+    corePages,
+    movieItems,
+    genreItems,
+    actorItems,
+    watchlistItems,
+  ]);
 
   // Keep selected index in bounds
   useEffect(() => {
@@ -268,7 +299,9 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
       setSelectedIndex((prev) => (prev + 1) % filteredResults.length);
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      setSelectedIndex((prev) => (prev - 1 + filteredResults.length) % filteredResults.length);
+      setSelectedIndex(
+        (prev) => (prev - 1 + filteredResults.length) % filteredResults.length,
+      );
     } else if (e.key === "Enter") {
       e.preventDefault();
       const selected = filteredResults[selectedIndex];
@@ -287,7 +320,16 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
     { id: "watchlist", label: "Watchlist" },
   ];
 
-  const popularKeywords = ["Home", "Movies", "Genres", "Actors", "Watchlist", "Sci-Fi", "Action", "Nolan"];
+  const popularKeywords = [
+    "Home",
+    "Movies",
+    "Genres",
+    "Actors",
+    "Watchlist",
+    "Sci-Fi",
+    "Action",
+    "Nolan",
+  ];
 
   if (!isOpen) return null;
 
@@ -400,7 +442,9 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   No results found for &ldquo;{query}&rdquo;
                 </p>
                 <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
-                  Try searching for &quot;Home&quot;, &quot;Movies&quot;, &quot;Genres&quot;, &quot;Actors&quot;, or &quot;Watchlist&quot;
+                  Try searching for &quot;Home&quot;, &quot;Movies&quot;,
+                  &quot;Genres&quot;, &quot;Actors&quot;, or
+                  &quot;Watchlist&quot;
                 </p>
               </div>
             ) : (
@@ -470,7 +514,9 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
                     {/* Right category pill & enter icon */}
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded-md ${item.badgeStyle}`}>
+                      <span
+                        className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded-md ${item.badgeStyle}`}
+                      >
                         {item.badge}
                       </span>
                       {isSelected ? (
@@ -508,7 +554,8 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
               </span>
             </div>
             <span>
-              {filteredResults.length} {filteredResults.length === 1 ? "result" : "results"}
+              {filteredResults.length}{" "}
+              {filteredResults.length === 1 ? "result" : "results"}
             </span>
           </div>
         </motion.div>

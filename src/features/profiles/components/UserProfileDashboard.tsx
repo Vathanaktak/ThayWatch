@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
+import { clearStoredUser, getStoredUser } from "@/features/auth/hooks/useLogin";
 import {
   Bookmark,
   Check,
@@ -37,6 +39,7 @@ import { EmptyState } from "./EmptyState";
 import { MovieCard } from "./MovieCard";
 
 export function UserProfileDashboard() {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<ProfileTab>("Overview");
   const [profile, setProfile] = useState<Profile>(INITIAL_PROFILE);
   const [movies, setMovies] = useState<MoviesState>(SAMPLE_MOVIES);
@@ -44,6 +47,26 @@ export function UserProfileDashboard() {
   const [isAddMovieModalOpen, setIsAddMovieModalOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    const stored = getStoredUser();
+    if (stored) {
+      setProfile((prev) => ({
+        ...prev,
+        name: stored.name,
+        email: stored.email,
+        avatar: stored.avatar,
+      }));
+    }
+  }, []);
+
+  const handleSignOut = () => {
+    clearStoredUser();
+    showToast("Signed out successfully");
+    setTimeout(() => {
+      router.push("/");
+    }, 200);
+  };
 
   useEffect(() => {
     const syncTheme = () => {
@@ -122,7 +145,7 @@ export function UserProfileDashboard() {
             watched: movies.history.length,
           }}
           onEditClick={() => setIsEditModalOpen(true)}
-          onSignOut={() => showToast("Signed out successfully")}
+          onSignOut={handleSignOut}
         />
 
         <TabNavigation

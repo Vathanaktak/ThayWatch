@@ -18,22 +18,34 @@ export function Navbar({ onOpenAddModal }: NavbarProps) {
             c
           </div>
           <span className="font-bold text-lg text-slate-900 dark:text-white tracking-wide">
-            CineVerse
+            ThayWatch
           </span>
         </Link>
 
         {/* Navigation Links */}
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-400">
-          <Link href="/" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+          <Link
+            href="/"
+            className="hover:text-slate-900 dark:hover:text-white transition-colors"
+          >
             Home
           </Link>
-          <Link href="/movies" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+          <Link
+            href="/movies"
+            className="hover:text-slate-900 dark:hover:text-white transition-colors"
+          >
             Movies
           </Link>
-          <Link href="/genres" className="hover:text-slate-900 dark:hover:text-white transition-colors">
+          <Link
+            href="/genres"
+            className="hover:text-slate-900 dark:hover:text-white transition-colors"
+          >
             Genres
           </Link>
-          <Link href="/watchlist" className="text-amber-500 dark:text-amber-400 font-semibold">
+          <Link
+            href="/watchlist"
+            className="text-amber-500 dark:text-amber-400 font-semibold"
+          >
             Watchlist
           </Link>
         </nav>

@@ -2,6 +2,62 @@ import { Actor } from "./types";
 
 export const MOCK_ACTORS: Actor[] = [
   {
+    id: "a-1",
+    name: "Hwang Min Hyun",
+    nationality: "South Korean",
+    knownFor: "Study Group",
+    birthday: "August 9, 1995",
+    biography: "Hwang Min-hyun is an acclaimed South Korean actor and artist known for high-octane action choreography and emotional depth. He leads the hit webtoon adaptation Study Group as Yoon Ga-min.",
+    avatarUrl: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80",
+    backdropUrl: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1600&q=80",
+    additionalFilms: ["Alchemy of Souls", "Live On"],
+    filmography: [
+      { id: "f-sg1", title: "Study Group", year: 2025, rating: 9.4, posterUrl: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=400" },
+      { id: "f-aos", title: "Alchemy of Souls", year: 2022, rating: 8.8, posterUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400" },
+    ]
+  },
+  {
+    id: "a-2",
+    name: "Shin Soo Hyun",
+    nationality: "South Korean",
+    knownFor: "Study Group",
+    birthday: "February 27, 1996",
+    biography: "Shin Soo-hyun is a versatile South Korean actress celebrated for sharp comedic timing and fierce screen charisma. She portrays Lee Ji-woo in Study Group.",
+    avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+    backdropUrl: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1600&q=80",
+    additionalFilms: ["Duty After School"],
+    filmography: [
+      { id: "f-sg2", title: "Study Group", year: 2025, rating: 9.4, posterUrl: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=400" },
+      { id: "f-das", title: "Duty After School", year: 2023, rating: 8.2, posterUrl: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=400" }
+    ]
+  },
+  {
+    id: "a-3",
+    name: "Hong Min-gi",
+    nationality: "South Korean",
+    knownFor: "Study Group",
+    birthday: "January 14, 2002",
+    biography: "Hong Min-gi is a rising powerhouse in Korean cinema and drama, recognized for commanding presence as Pi Han-wool in Study Group.",
+    avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+    backdropUrl: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1600&q=80",
+    filmography: [
+      { id: "f-sg3", title: "Study Group", year: 2025, rating: 9.4, posterUrl: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=400" }
+    ]
+  },
+  {
+    id: "a-4",
+    name: "Lee Jong-hyun",
+    nationality: "South Korean",
+    knownFor: "Study Group",
+    birthday: "May 15, 1999",
+    biography: "Lee Jong-hyun brings raw grit, emotional realism, and high energy to every production, starring as Kim Se-hyun in Study Group.",
+    avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80",
+    backdropUrl: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1600&q=80",
+    filmography: [
+      { id: "f-sg4", title: "Study Group", year: 2025, rating: 9.4, posterUrl: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=400" }
+    ]
+  },
+  {
     id: "james-holloway",
     name: "James Holloway",
     nationality: "American",

@@ -8,7 +8,7 @@ export function useWatchlist() {
   const [watchlistIds, setWatchlistIds] = useState<string[]>([]);
 
   useEffect(() => {
-    const saved = localStorage.getItem("cineverse_watchlist");
+    const saved = localStorage.getItem("ThayWatch_watchlist");
     if (saved) {
       try {
         const parsed: Movie[] = JSON.parse(saved);
@@ -23,7 +23,7 @@ export function useWatchlist() {
   const saveWatchlist = (movies: Movie[]) => {
     setWatchlist(movies);
     setWatchlistIds(movies.map((m) => m.id));
-    localStorage.setItem("cineverse_watchlist", JSON.stringify(movies));
+    localStorage.setItem("ThayWatch_watchlist", JSON.stringify(movies));
   };
 
   const toggleFavorite = (movie: Movie, e?: MouseEvent) => {

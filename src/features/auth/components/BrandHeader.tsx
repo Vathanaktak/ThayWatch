@@ -20,7 +20,7 @@ export function BrandHeader() {
         transition={{ delay: 0.1, duration: 0.3 }}
         className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white"
       >
-        CineVerse
+        ThayWatch
       </motion.h1>
 
       <motion.p

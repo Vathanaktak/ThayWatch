@@ -22,9 +22,13 @@ export function MovieCard({
   // Check if movie is already in watchlist
   useEffect(() => {
     try {
-      const raw = localStorage.getItem("cineverse_watchlist");
-      const list: Array<{ id: string; title: string }> = raw ? JSON.parse(raw) : [];
-      setIsBookmarked(list.some((item) => item.id === movie.id || item.title === movie.title));
+      const raw = localStorage.getItem("ThayWatch_watchlist");
+      const list: Array<{ id: string; title: string }> = raw
+        ? JSON.parse(raw)
+        : [];
+      setIsBookmarked(
+        list.some((item) => item.id === movie.id || item.title === movie.title),
+      );
     } catch {
       setIsBookmarked(false);
     }
@@ -33,7 +37,7 @@ export function MovieCard({
   const toggleBookmark = (e: React.MouseEvent) => {
     e.stopPropagation();
     try {
-      const raw = localStorage.getItem("cineverse_watchlist");
+      const raw = localStorage.getItem("ThayWatch_watchlist");
       const list: Array<{
         id: string;
         title: string;
@@ -44,11 +48,15 @@ export function MovieCard({
         overview?: string;
       }> = raw ? JSON.parse(raw) : [];
 
-      const exists = list.some((item) => item.id === movie.id || item.title === movie.title);
+      const exists = list.some(
+        (item) => item.id === movie.id || item.title === movie.title,
+      );
 
       let updated;
       if (exists) {
-        updated = list.filter((item) => item.id !== movie.id && item.title !== movie.title);
+        updated = list.filter(
+          (item) => item.id !== movie.id && item.title !== movie.title,
+        );
         setIsBookmarked(false);
       } else {
         updated = [
@@ -66,9 +74,9 @@ export function MovieCard({
         setIsBookmarked(true);
       }
 
-      localStorage.setItem("cineverse_watchlist", JSON.stringify(updated));
+      localStorage.setItem("ThayWatch_watchlist", JSON.stringify(updated));
       window.dispatchEvent(new Event("storage"));
-      window.dispatchEvent(new Event("cineverse-session-changed"));
+      window.dispatchEvent(new Event("ThayWatch-session-changed"));
     } catch (err) {
       console.error(err);
     }
@@ -114,34 +122,36 @@ export function MovieCard({
             <button
               type="button"
               onClick={toggleBookmark}
-              title={isBookmarked ? "Remove from Watchlist" : "Save to Watchlist"}
+              title={
+                isBookmarked ? "Remove from Watchlist" : "Save to Watchlist"
+              }
               className={`p-1.5 rounded-lg backdrop-blur-md transition-all active:scale-90 cursor-pointer ${
                 isBookmarked
                   ? "bg-amber-500 text-slate-950 shadow-md shadow-amber-500/30"
                   : "bg-slate-950/70 hover:bg-amber-500 text-white hover:text-slate-950 border border-white/10"
               }`}
             >
-              <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? "fill-current" : ""}`} />
+              <Bookmark
+                className={`w-3.5 h-3.5 ${isBookmarked ? "fill-current" : ""}`}
+              />
             </button>
           </div>
 
           {/* Rich Dark Gradient Overlay on Hover */}
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-slate-950/20 opacity-0 group-hover:opacity-100 transition-all duration-300 backdrop-blur-[1px] flex flex-col justify-between p-3">
             <div className="h-6" /> {/* Top spacing */}
-
             {/* Central Animated Play Bubble */}
             <div className="flex items-center justify-center my-auto">
               <div className="relative">
                 {/* Ping wave animation */}
                 <div className="absolute -inset-2 rounded-full bg-amber-500/30 animate-ping opacity-0 group-hover:opacity-60 transition-opacity duration-300" />
-                
+
                 {/* Floating Play Button */}
                 <div className="relative w-12 h-12 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center shadow-xl shadow-amber-500/40 transform scale-75 group-hover:scale-100 transition-all duration-300 ease-out group-hover:bg-amber-400">
                   <Play className="w-5 h-5 fill-slate-950 translate-x-0.5" />
                 </div>
               </div>
             </div>
-
             {/* Slide-up Watch Action Button */}
             <div className="transform translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out space-y-1">
               <button

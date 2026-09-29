@@ -3,8 +3,8 @@ import { BrandHeader } from "@/features/auth/components/BrandHeader";
 import { LoginForm } from "@/features/auth/components/login";
 
 export const metadata = {
-  title: "Sign In | CineVerse",
-  description: "Sign in to your CineVerse account",
+  title: "Sign In | ThayWatch",
+  description: "Sign in to your ThayWatch account",
 };
 
 export default function LoginPage() {
