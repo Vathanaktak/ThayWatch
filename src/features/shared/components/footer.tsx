@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export function Footer() {
   return (
@@ -8,12 +9,13 @@ export function Footer() {
           {/* Brand Info */}
           <div className="md:col-span-2 space-y-3">
             <Link href="/" className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-amber-500 flex items-center justify-center font-bold text-slate-950 text-sm">
-                c
-              </div>
-              <span className="font-bold text-base text-slate-900 dark:text-white tracking-wide">
-                ThayWatch
-              </span>
+              <Image
+                src="/images/logo.svg"
+                alt="ThayWatch logo"
+                width={120}
+                height={36}
+                className="h-8 w-auto object-contain"
+              />
             </Link>
             <p className="text-slate-500 dark:text-slate-400 max-w-sm text-xs leading-relaxed">
               Your cinematic universe. Discover, track, and celebrate great

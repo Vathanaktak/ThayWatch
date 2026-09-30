@@ -110,7 +110,7 @@ export function Navbar() {
           aria-label="ThayWatch home"
         >
           <Image
-            src="/images/logo.jpg"
+            src="/images/logo.svg"
             alt="ThayWatch logo"
             width={120}
             height={36}

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 170" width="100%" height="100%">
+  <!-- Transparent Background (Clapperboard Icon Only) -->
+  <g id="clapperboard-logo" transform="translate(10, 16)">
+    <!-- BOTTOM SLATE BOARD BODY -->
+    <rect x="10" y="52" width="138" height="92" rx="7" fill="#000000" stroke="#000000" stroke-width="2"/>
+
+    <!-- Slate Chalk Lines -->
+    <line x1="14" y1="68" x2="144" y2="68" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="14" y1="102" x2="144" y2="102" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="14" y1="125" x2="144" y2="125" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Chalk Text: "TAKE 1" -->
+    <text x="79" y="92" 
+          font-family="'Impact', 'Arial Black', sans-serif" 
+          font-weight="900" 
+          font-size="16.5" 
+          letter-spacing="2" 
+          fill="#ffffff" 
+          text-anchor="middle">
+      TAKE 1
+    </text>
+
+    <!-- HINGE MECHANISM -->
+    <path d="M 10,52 L 39,52 L 35,22 L 10,37 Z" fill="#000000"/>
+    <circle cx="22" cy="44" r="3.2" fill="#ffffff"/>
+    <circle cx="31" cy="36" r="2.2" fill="#ffffff"/>
+
+    <!-- LOWER CHEVRON BAR -->
+    <g transform="translate(37, 52)">
+      <polygon points="0,0 111,0 111,16 0,16" fill="#000000"/>
+      <!-- Diagonal White Stripes -->
+      <polygon points="12,16 28,0 42,0 26,16" fill="#ffffff"/>
+      <polygon points="46,16 62,0 76,0 60,16" fill="#ffffff"/>
+      <polygon points="80,16 96,0 110,0 94,16" fill="#ffffff"/>
+    </g>
+
+    <!-- TOP CLAPPER STICK (Open 22deg) -->
+    <g transform="translate(33, 46) rotate(-22)">
+      <rect x="0" y="-18" width="118" height="18" rx="2" fill="#000000" stroke="#000000" stroke-width="1"/>
+      <!-- Diagonal White Stripes -->
+      <polygon points="14,0 28,-18 42,-18 28,0" fill="#ffffff"/>
+      <polygon points="48,0 62,-18 76,-18 62,0" fill="#ffffff"/>
+      <polygon points="82,0 96,-18 110,-18 96,0" fill="#ffffff"/>
+    </g>
+  </g>
+</svg>
