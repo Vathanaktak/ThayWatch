@@ -2,8 +2,8 @@ import { AuthLayout } from "@/components/layout/AuthLayout";
 import { RegisterForm } from "@/features/auth/components/RegisterForm";
 import { BrandHeader } from "@/features/auth/components/BrandHeader";
 export const metadata = {
-  title: "Create Account | CineVerse",
-  description: "Sign up for a CineVerse account",
+  title: "Create Account | ThayWatch",
+  description: "Sign up for a ThayWatch account",
 };
 
 export default function RegisterPage() {

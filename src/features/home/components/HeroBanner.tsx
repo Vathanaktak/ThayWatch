@@ -67,9 +67,15 @@ export function HeroBanner({ movie, movies }: HeroBannerProps) {
   // Sync watchlist status when currentMovie changes
   useEffect(() => {
     try {
-      const raw = localStorage.getItem("cineverse_watchlist");
-      const list: Array<{ id: string; title: string }> = raw ? JSON.parse(raw) : [];
-      setIsBookmarked(list.some((m) => m.id === currentMovie.id || m.title === currentMovie.title));
+      const raw = localStorage.getItem("ThayWatch_watchlist");
+      const list: Array<{ id: string; title: string }> = raw
+        ? JSON.parse(raw)
+        : [];
+      setIsBookmarked(
+        list.some(
+          (m) => m.id === currentMovie.id || m.title === currentMovie.title,
+        ),
+      );
     } catch {
       setIsBookmarked(false);
     }
@@ -85,13 +91,14 @@ export function HeroBanner({ movie, movies }: HeroBannerProps) {
   };
 
   const handlePrev = () => {
-    const prevIndex = (currentIndex - 1 + heroMovies.length) % heroMovies.length;
+    const prevIndex =
+      (currentIndex - 1 + heroMovies.length) % heroMovies.length;
     handleSelectMovie(prevIndex);
   };
 
   const toggleWatchlist = () => {
     try {
-      const raw = localStorage.getItem("cineverse_watchlist");
+      const raw = localStorage.getItem("ThayWatch_watchlist");
       const list: Array<{
         id: string;
         title: string;
@@ -102,11 +109,15 @@ export function HeroBanner({ movie, movies }: HeroBannerProps) {
         overview?: string;
       }> = raw ? JSON.parse(raw) : [];
 
-      const exists = list.some((m) => m.id === currentMovie.id || m.title === currentMovie.title);
+      const exists = list.some(
+        (m) => m.id === currentMovie.id || m.title === currentMovie.title,
+      );
 
       let updated;
       if (exists) {
-        updated = list.filter((m) => m.id !== currentMovie.id && m.title !== currentMovie.title);
+        updated = list.filter(
+          (m) => m.id !== currentMovie.id && m.title !== currentMovie.title,
+        );
         setIsBookmarked(false);
       } else {
         updated = [
@@ -118,15 +129,16 @@ export function HeroBanner({ movie, movies }: HeroBannerProps) {
             rating: currentMovie.rating || 8.0,
             genre: currentMovie.genres?.[0] || "Film",
             posterUrl: currentMovie.posterUrl,
-            overview: currentMovie.synopsis || "An extraordinary cinematic journey.",
+            overview:
+              currentMovie.synopsis || "An extraordinary cinematic journey.",
           },
         ];
         setIsBookmarked(true);
       }
 
-      localStorage.setItem("cineverse_watchlist", JSON.stringify(updated));
+      localStorage.setItem("ThayWatch_watchlist", JSON.stringify(updated));
       window.dispatchEvent(new Event("storage"));
-      window.dispatchEvent(new Event("cineverse-session-changed"));
+      window.dispatchEvent(new Event("ThayWatch-session-changed"));
     } catch (err) {
       console.error(err);
     }
@@ -268,7 +280,9 @@ export function HeroBanner({ movie, movies }: HeroBannerProps) {
                         : "bg-slate-800/80 hover:bg-slate-700/80 text-white border-slate-700/60 backdrop-blur-sm"
                     }`}
                   >
-                    <Bookmark className={`w-4 h-4 ${isBookmarked ? "fill-current" : ""}`} />
+                    <Bookmark
+                      className={`w-4 h-4 ${isBookmarked ? "fill-current" : ""}`}
+                    />
                     {isBookmarked ? "In Watchlist" : "Add to Watchlist"}
                   </button>
 
@@ -283,7 +297,9 @@ export function HeroBanner({ movie, movies }: HeroBannerProps) {
                     title={isLiked ? "Unlike" : "Like"}
                     aria-label="Like movie"
                   >
-                    <Heart className={`w-4 h-4 ${isLiked ? "fill-current text-rose-500" : ""}`} />
+                    <Heart
+                      className={`w-4 h-4 ${isLiked ? "fill-current text-rose-500" : ""}`}
+                    />
                   </button>
 
                   {/* Mobile "Next Movie" quick jump button */}
@@ -293,7 +309,9 @@ export function HeroBanner({ movie, movies }: HeroBannerProps) {
                     className="flex lg:hidden items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-white/10 text-xs font-semibold text-slate-300 hover:text-white transition-colors"
                   >
                     <span className="text-amber-400 font-bold">Next:</span>
-                    <span className="truncate max-w-[110px]">{nextMovie.title}</span>
+                    <span className="truncate max-w-[110px]">
+                      {nextMovie.title}
+                    </span>
                     <ChevronRight className="w-3.5 h-3.5 text-amber-400" />
                   </button>
                 </div>

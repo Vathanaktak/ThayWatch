@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ThumbsUp } from "lucide-react";
+import { useState } from "react";
+import { ArrowLeft, ThumbsUp } from "lucide-react";
 import { MovieDetailHero } from "./MovieDetailHero";
 import { MovieCastList } from "./MovieCastList";
 import { MovieReviewStats } from "./MovieReviewStats";
 import { MovieReviewForm } from "./MovieReviewForm";
 import { SimilarMovies } from "./SimilarMovies";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { MovieDetail } from "../types";
 import { ReviewFormValues } from "../schema";
 
@@ -167,16 +166,14 @@ const MOCK_MOVIE_DETAIL: MovieDetail = {
 
 export default function MovieDetailPage({
   initialMovie = MOCK_MOVIE_DETAIL,
+  onBack,
 }: {
   initialMovie?: MovieDetail;
+  onBack?: () => void;
 }) {
   const [movie, setMovie] = useState<MovieDetail>(initialMovie);
   const [isWatchlisted, setIsWatchlisted] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
-
-  useEffect(() => {
-    setMovie(initialMovie);
-  }, [initialMovie]);
 
   const handleAddReview = (data: ReviewFormValues) => {
     const newReview = {
@@ -201,10 +198,14 @@ export default function MovieDetailPage({
     <div className="min-h-screen bg-slate-50 dark:bg-[#090b10] text-slate-900 dark:text-slate-100 transition-colors duration-300 p-4 sm:p-8 space-y-10">
       {/* Top Controls Header */}
       <div className="flex items-center justify-between max-w-7xl mx-auto">
-        <h1 className="text-xl font-bold tracking-tight text-amber-500 flex items-center gap-2">
-          CineVerse
-        </h1>
-        <ThemeToggle />
+        <button
+          type="button"
+          onClick={() => onBack?.()}
+          className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm transition-colors hover:border-amber-400 hover:text-amber-500 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back
+        </button>
       </div>
 
       <main className="max-w-7xl mx-auto space-y-10">

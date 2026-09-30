@@ -14,21 +14,21 @@ export type DemoAccount = {
 export const DEMO_ACCOUNTS: DemoAccount[] = [
   {
     name: "Alex Morgan",
-    email: "alex@cineverse.com",
+    email: "alex@ThayWatch.com",
     password: "alex1234",
     avatar:
       "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
   },
   {
     name: "Mia Chen",
-    email: "mia@cineverse.com",
+    email: "mia@ThayWatch.com",
     password: "mia2024",
     avatar:
       "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
   },
   {
     name: "Ryan Brooks",
-    email: "ryan@cineverse.com",
+    email: "ryan@ThayWatch.com",
     password: "ryan2024",
     avatar:
       "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80",
@@ -39,7 +39,7 @@ export function getStoredUser() {
   if (typeof window === "undefined") return null;
 
   try {
-    const stored = localStorage.getItem("cineverse_session");
+    const stored = localStorage.getItem("ThayWatch_session");
     return stored ? JSON.parse(stored) : null;
   } catch {
     return null;
@@ -48,14 +48,14 @@ export function getStoredUser() {
 
 export function saveStoredUser(user: DemoAccount) {
   if (typeof window === "undefined") return;
-  localStorage.setItem("cineverse_session", JSON.stringify(user));
-  window.dispatchEvent(new Event("cineverse-session-changed"));
+  localStorage.setItem("ThayWatch_session", JSON.stringify(user));
+  window.dispatchEvent(new Event("ThayWatch-session-changed"));
 }
 
 export function clearStoredUser() {
   if (typeof window === "undefined") return;
-  localStorage.removeItem("cineverse_session");
-  window.dispatchEvent(new Event("cineverse-session-changed"));
+  localStorage.removeItem("ThayWatch_session");
+  window.dispatchEvent(new Event("ThayWatch-session-changed"));
 }
 
 export function useLogin() {
@@ -95,7 +95,12 @@ export function useLogin() {
       }
 
       saveStoredUser(matchedUser);
-      router.push("/");
+      const redirectTarget =
+        typeof window !== "undefined"
+          ? new URLSearchParams(window.location.search).get("redirect") ||
+            "/home"
+          : "/home";
+      router.push(redirectTarget);
     } catch {
       setServerError("Something went wrong. Please try again.");
     } finally {

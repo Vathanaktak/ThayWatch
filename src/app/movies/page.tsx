@@ -10,9 +10,21 @@ import { Movie } from "@/features/movies/types";
 import MovieDetailPage from "@/features/movies/components/movieDetail/components/MovieDetailPage";
 import { MovieDetail } from "@/features/movies/components/movieDetail/types";
 
-export default function CineVerseApp() {
+export default function ThayWatchApp() {
   const [isDark, setIsDark] = useState(true);
-  const [favorites, setFavorites] = useState<string[]>([]);
+  const [favorites, setFavorites] = useState<string[]>(() => {
+    if (typeof window === "undefined") return [];
+
+    try {
+      const raw = localStorage.getItem("ThayWatch_watchlist");
+      if (!raw) return [];
+
+      const list = JSON.parse(raw);
+      return list.map((m: { id: string }) => m.id);
+    } catch {
+      return [];
+    }
+  });
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
 
   useEffect(() => {
@@ -31,7 +43,6 @@ export default function CineVerseApp() {
 
   const {
     moviesList,
-    setMoviesList,
     searchQuery,
     setSearchQuery,
     selectedGenre,
@@ -51,21 +62,11 @@ export default function CineVerseApp() {
     paginatedMovies,
   } = useMoviesFilter(INITIAL_MOVIES);
 
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem("cineverse_watchlist");
-      if (raw) {
-        const list = JSON.parse(raw);
-        setFavorites(list.map((m: { id: string }) => m.id));
-      }
-    } catch {}
-  }, []);
-
   const toggleFavorite = (movieId: string, e: React.MouseEvent) => {
     e.stopPropagation();
     const movie = moviesList.find((m) => m.id === movieId);
     try {
-      const raw = localStorage.getItem("cineverse_watchlist");
+      const raw = localStorage.getItem("ThayWatch_watchlist");
       const list = raw ? JSON.parse(raw) : [];
       const exists = favorites.includes(movieId);
       let updated;
@@ -92,9 +93,9 @@ export default function CineVerseApp() {
         }
         setFavorites((prev) => [...prev, movieId]);
       }
-      localStorage.setItem("cineverse_watchlist", JSON.stringify(updated));
+      localStorage.setItem("ThayWatch_watchlist", JSON.stringify(updated));
       window.dispatchEvent(new Event("storage"));
-      window.dispatchEvent(new Event("cineverse-session-changed"));
+      window.dispatchEvent(new Event("ThayWatch-session-changed"));
     } catch {}
   };
 
@@ -135,7 +136,13 @@ export default function CineVerseApp() {
   });
 
   if (selectedMovie) {
-    return <MovieDetailPage initialMovie={mapMovieToDetail(selectedMovie)} />;
+    return (
+      <MovieDetailPage
+        key={selectedMovie.id}
+        initialMovie={mapMovieToDetail(selectedMovie)}
+        onBack={() => setSelectedMovie(null)}
+      />
+    );
   }
 
   return (

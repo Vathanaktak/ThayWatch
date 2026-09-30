@@ -1,7 +1,16 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { X, Play, Star, Bookmark, Share2, Check, Clock, Film } from "lucide-react";
+import {
+  X,
+  Play,
+  Star,
+  Bookmark,
+  Share2,
+  Check,
+  Clock,
+  Film,
+} from "lucide-react";
 import { Movie } from "@/features/home/type";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -21,9 +30,13 @@ export function WatchModal({ movie, isOpen, onClose }: WatchModalProps) {
 
     // Check if in watchlist
     try {
-      const raw = localStorage.getItem("cineverse_watchlist");
-      const list: Array<{ id: string; title: string }> = raw ? JSON.parse(raw) : [];
-      setIsBookmarked(list.some((item) => item.id === movie.id || item.title === movie.title));
+      const raw = localStorage.getItem("ThayWatch_watchlist");
+      const list: Array<{ id: string; title: string }> = raw
+        ? JSON.parse(raw)
+        : [];
+      setIsBookmarked(
+        list.some((item) => item.id === movie.id || item.title === movie.title),
+      );
     } catch {
       setIsBookmarked(false);
     }
@@ -46,7 +59,7 @@ export function WatchModal({ movie, isOpen, onClose }: WatchModalProps) {
 
   const toggleWatchlist = () => {
     try {
-      const raw = localStorage.getItem("cineverse_watchlist");
+      const raw = localStorage.getItem("ThayWatch_watchlist");
       const list: Array<{
         id: string;
         title: string;
@@ -57,11 +70,15 @@ export function WatchModal({ movie, isOpen, onClose }: WatchModalProps) {
         overview?: string;
       }> = raw ? JSON.parse(raw) : [];
 
-      const exists = list.some((item) => item.id === movie.id || item.title === movie.title);
+      const exists = list.some(
+        (item) => item.id === movie.id || item.title === movie.title,
+      );
 
       let updated;
       if (exists) {
-        updated = list.filter((item) => item.id !== movie.id && item.title !== movie.title);
+        updated = list.filter(
+          (item) => item.id !== movie.id && item.title !== movie.title,
+        );
         setIsBookmarked(false);
       } else {
         updated = [
@@ -81,9 +98,9 @@ export function WatchModal({ movie, isOpen, onClose }: WatchModalProps) {
         setIsBookmarked(true);
       }
 
-      localStorage.setItem("cineverse_watchlist", JSON.stringify(updated));
+      localStorage.setItem("ThayWatch_watchlist", JSON.stringify(updated));
       window.dispatchEvent(new Event("storage"));
-      window.dispatchEvent(new Event("cineverse-session-changed"));
+      window.dispatchEvent(new Event("ThayWatch-session-changed"));
     } catch (e) {
       console.error(e);
     }
@@ -204,7 +221,9 @@ export function WatchModal({ movie, isOpen, onClose }: WatchModalProps) {
                       : "bg-slate-800/80 hover:bg-slate-700 text-slate-200 border-slate-700 hover:border-slate-600"
                   }`}
                 >
-                  <Bookmark className={`w-4 h-4 ${isBookmarked ? "fill-current" : ""}`} />
+                  <Bookmark
+                    className={`w-4 h-4 ${isBookmarked ? "fill-current" : ""}`}
+                  />
                   <span>{isBookmarked ? "In Watchlist" : "Watchlist"}</span>
                 </button>
 
@@ -214,7 +233,11 @@ export function WatchModal({ movie, isOpen, onClose }: WatchModalProps) {
                   className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors cursor-pointer"
                   title="Share link"
                 >
-                  {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Share2 className="w-4 h-4" />}
+                  {copied ? (
+                    <Check className="w-4 h-4 text-emerald-400" />
+                  ) : (
+                    <Share2 className="w-4 h-4" />
+                  )}
                 </button>
               </div>
             </div>

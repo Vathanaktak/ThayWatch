@@ -28,7 +28,7 @@ export function RegisterForm() {
           Account Created!
         </h3>
         <p className="text-sm text-slate-600 dark:text-slate-400">
-          Welcome to CineVerse. You can now sign in to your account.
+          Welcome to ThayWatch. You can now sign in to your account.
         </p>
         <Link
           href="/login"
