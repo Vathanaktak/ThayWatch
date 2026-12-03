@@ -4,9 +4,11 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Star, Plus, Film as FilmIcon, Play, Calendar } from "lucide-react";
 import { Genre, Film } from "../types";
+import { getTranslatedGenreTitle } from "../translateGenre";
 import { AddFilmModal } from "./AddFilmModal";
 import { WatchModal } from "@/features/home/components/WatchModal";
 import { Movie } from "@/features/home/type";
+import { useTranslations } from "@/i18n/navigation";
 
 interface GenreDetailModalProps {
   genre: Genre | null;
@@ -19,10 +21,13 @@ export function GenreDetailModal({
   onClose,
   onAddFilmToGenre,
 }: GenreDetailModalProps) {
+  const t = useTranslations("genres");
   const [isAddFilmOpen, setIsAddFilmOpen] = useState(false);
   const [watchingMovie, setWatchingMovie] = useState<Movie | null>(null);
 
   if (!genre) return null;
+
+  const displayTitle = getTranslatedGenreTitle(genre.id, genre.title, t);
 
   const handleWatchFilm = (film: Film) => {
     setWatchingMovie({
@@ -30,7 +35,7 @@ export function GenreDetailModal({
       title: film.title,
       year: film.year,
       rating: film.rating,
-      genres: [genre.title],
+      genres: [displayTitle],
       posterUrl: film.posterUrl,
     });
   };
@@ -55,11 +60,18 @@ export function GenreDetailModal({
                 </div>
                 <div>
                   <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                    {genre.title}
+                    {displayTitle}
                   </h2>
-                  <p className={`text-xs font-semibold ${genre.countColor || "text-amber-500"} mt-0.5`}>
-                    {genre.films.length}{" "}
-                    {genre.films.length === 1 ? "film" : "films"} available
+                  <p
+                    className={`text-xs font-semibold ${genre.countColor || "text-amber-500"} mt-0.5`}
+                  >
+                    {genre.films.length === 1
+                      ? t("filmsAvailableSingular", {
+                          count: genre.films.length,
+                        })
+                      : t("filmsAvailablePlural", {
+                          count: genre.films.length,
+                        })}
                   </p>
                 </div>
               </div>
@@ -70,7 +82,7 @@ export function GenreDetailModal({
                   className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition-all shadow-md shadow-amber-500/20 active:scale-95"
                 >
                   <Plus className="w-4 h-4" />
-                  <span>Add Film</span>
+                  <span>{t("addFilm")}</span>
                 </button>
                 <button
                   onClick={onClose}
@@ -88,9 +100,7 @@ export function GenreDetailModal({
                   <div className="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
                     <FilmIcon className="w-7 h-7 stroke-[1.5] text-slate-400" />
                   </div>
-                  <p className="text-sm font-medium">
-                    No films added to this genre yet.
-                  </p>
+                  <p className="text-sm font-medium">{t("noFilmsInGenre")}</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-3 gap-5">
@@ -124,12 +134,12 @@ export function GenreDetailModal({
                           <button
                             onClick={() => handleWatchFilm(film)}
                             className="w-12 h-12 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 flex items-center justify-center shadow-lg shadow-amber-500/40 transform scale-75 group-hover:scale-100 transition-all duration-300 hover:scale-110 active:scale-95"
-                            title="Watch Film"
+                            title={t("watchFilm")}
                           >
                             <Play className="w-6 h-6 fill-slate-950 translate-x-0.5" />
                           </button>
                           <span className="text-xs font-bold text-white tracking-wide">
-                            Watch Movie
+                            {t("watchMovie")}
                           </span>
                         </div>
                       </div>
@@ -141,13 +151,13 @@ export function GenreDetailModal({
                             {film.title}
                           </h4>
                           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                            {film.year} • {genre.title}
+                            {film.year} • {displayTitle}
                           </p>
                         </div>
                         <button
                           onClick={() => handleWatchFilm(film)}
                           className="p-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500 text-amber-500 hover:text-slate-950 transition-colors shrink-0"
-                          title="Watch Now"
+                          title={t("watchNow")}
                         >
                           <Play className="w-3.5 h-3.5 fill-current" />
                         </button>

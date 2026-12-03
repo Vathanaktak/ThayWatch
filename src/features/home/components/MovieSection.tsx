@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Movie } from "@/features/home/type";
 import { MovieCard } from "./MovieCard";
+import { useTranslations } from "@/i18n/navigation";
 
 interface SectionProps {
   title: string;
@@ -17,6 +18,7 @@ export function MovieSection({
   showSoonBadge = false,
 }: SectionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const t = useTranslations("home");
 
   const handleScroll = (direction: "left" | "right") => {
     if (containerRef.current) {
@@ -38,7 +40,7 @@ export function MovieSection({
 
         <div className="flex items-center gap-4">
           <button className="text-xs font-semibold text-amber-500 hover:text-amber-400 transition-colors">
-            View All →
+            {t("viewAll")}
           </button>
           <div className="flex items-center gap-1">
             <button

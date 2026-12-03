@@ -1,5 +1,6 @@
 import React from "react";
-import { Search, X, Star, SlidersHorizontal } from "lucide-react";
+import { Search, X } from "lucide-react";
+import { useTranslations } from "@/i18n/navigation";
 
 interface MovieFilterBarProps {
   searchQuery: string;
@@ -32,6 +33,7 @@ export function MovieFilterBar({
   setSortBy,
   isDark,
 }: MovieFilterBarProps) {
+  const t = useTranslations("movies");
   const filterBarBg = isDark
     ? "bg-[#11131c]/90 border-slate-800/80"
     : "bg-white/90 border-slate-200 shadow-sm";
@@ -48,7 +50,7 @@ export function MovieFilterBar({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search title, director..."
+            placeholder={t("searchPlaceholder")}
             className={`w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition ${
               isDark
                 ? "bg-slate-900/90 border-slate-800 text-slate-100 placeholder-slate-500"
@@ -76,7 +78,7 @@ export function MovieFilterBar({
                 : "bg-slate-50 border-slate-200 text-slate-800"
             }`}
           >
-            <option value="All Genres">All Genres</option>
+            <option value="All Genres">{t("allGenres")}</option>
             <option value="Sci-Fi">Sci-Fi</option>
             <option value="Action">Action</option>
             <option value="Drama">Drama</option>
@@ -97,7 +99,7 @@ export function MovieFilterBar({
                 : "bg-slate-50 border-slate-200 text-slate-800"
             }`}
           >
-            <option value="All Years">All Years</option>
+            <option value="All Years">{t("allYears")}</option>
             <option value="2024">2024</option>
             <option value="2023">2023</option>
             <option value="2022">2022</option>
@@ -116,7 +118,7 @@ export function MovieFilterBar({
                 : "bg-slate-50 border-slate-200 text-slate-800"
             }`}
           >
-            <option value="All Languages">All Languages</option>
+            <option value="All Languages">{t("allLanguages")}</option>
             <option value="English">English</option>
             <option value="French">French</option>
             <option value="Spanish">Spanish</option>
@@ -136,10 +138,10 @@ export function MovieFilterBar({
                 : "bg-slate-50 border-slate-200 text-slate-800"
             }`}
           >
-            <option value="Highest Rated">Highest Rated</option>
-            <option value="Release Year (Newest)">Release Year (Newest)</option>
-            <option value="Release Year (Oldest)">Release Year (Oldest)</option>
-            <option value="Title (A-Z)">Title (A-Z)</option>
+            <option value="Highest Rated">{t("highestRated")}</option>
+            <option value="Release Year (Newest)">{t("newest")}</option>
+            <option value="Release Year (Oldest)">{t("oldest")}</option>
+            <option value="Title (A-Z)">{t("titleAZ")}</option>
           </select>
         </div>
       </div>

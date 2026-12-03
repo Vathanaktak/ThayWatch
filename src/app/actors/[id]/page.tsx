@@ -6,6 +6,8 @@ import { ArrowLeft, Calendar, Globe, Star } from "lucide-react";
 import { motion } from "framer-motion";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { MOCK_ACTORS } from "@/features/actors/service";
+import { getTranslatedNationality } from "@/features/actors/translateActor";
+import { useTranslations } from "@/i18n/navigation";
 
 export default function ActorDetailPage({
   params,
@@ -13,7 +15,9 @@ export default function ActorDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = use(params);
-  const actor = MOCK_ACTORS.find((a) => a.id === id) || MOCK_ACTORS[1]; // Fallback to Elena Voss[cite: 2]
+  const t = useTranslations("actors");
+  const actor = MOCK_ACTORS.find((a) => a.id === id) || MOCK_ACTORS[1];
+  const localizedNationality = getTranslatedNationality(actor.nationality, t);
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#07080b] text-slate-900 dark:text-slate-100 transition-colors duration-300 relative overflow-hidden">
@@ -34,7 +38,7 @@ export default function ActorDetailPage({
             href="/actors"
             className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-amber-500 dark:hover:text-amber-400 transition-colors"
           >
-            <ArrowLeft className="w-4 h-4" /> All Actors
+            <ArrowLeft className="w-4 h-4" /> {t("allActors")}
           </Link>
           <ThemeToggle />
         </div>
@@ -58,7 +62,8 @@ export default function ActorDetailPage({
                 <Calendar className="w-4 h-4 text-amber-500" /> {actor.birthday}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Globe className="w-4 h-4 text-amber-500" /> {actor.nationality}
+                <Globe className="w-4 h-4 text-amber-500" />{" "}
+                {localizedNationality}
               </span>
             </div>
           </div>
@@ -69,7 +74,7 @@ export default function ActorDetailPage({
           {/* Biography Column */}
           <div className="lg:col-span-2 space-y-4">
             <h2 className="text-lg font-serif font-bold border-l-2 border-amber-500 pl-3 text-slate-900 dark:text-white">
-              Biography
+              {t("biography")}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               {actor.biography}
@@ -79,13 +84,13 @@ export default function ActorDetailPage({
           {/* Details Card Column */}
           <div className="p-6 rounded-2xl bg-white dark:bg-[#0d0e14] border border-slate-200 dark:border-slate-800/80 shadow-lg space-y-4 h-fit">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-              Details
+              {t("details")}
             </h3>
 
             <div className="space-y-3 text-xs sm:text-sm">
               <div>
                 <span className="block text-[11px] uppercase tracking-wider text-slate-400">
-                  Birthday
+                  {t("birthday")}
                 </span>
                 <span className="font-semibold text-slate-800 dark:text-slate-200">
                   {actor.birthday}
@@ -93,15 +98,15 @@ export default function ActorDetailPage({
               </div>
               <div>
                 <span className="block text-[11px] uppercase tracking-wider text-slate-400">
-                  Nationality
+                  {t("nationality")}
                 </span>
                 <span className="font-semibold text-slate-800 dark:text-slate-200">
-                  {actor.nationality}
+                  {localizedNationality}
                 </span>
               </div>
               <div>
                 <span className="block text-[11px] uppercase tracking-wider text-slate-400">
-                  Known For
+                  {t("knownFor")}
                 </span>
                 <span className="font-semibold text-slate-800 dark:text-slate-200">
                   {actor.knownFor}
@@ -117,9 +122,14 @@ export default function ActorDetailPage({
         {/* Filmography Section */}
         <div className="space-y-6">
           <h2 className="text-lg font-serif font-bold border-l-2 border-amber-500 pl-3 text-slate-900 dark:text-white">
-            Filmography
+            {t("filmography")}
           </h2>
 
+          {actor.filmography.length === 0 ? (
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 py-6">
+              {t("noFilmographyYet")}
+            </p>
+          ) : (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {actor.filmography.map((film, index) => (
               <motion.div
@@ -152,6 +162,7 @@ export default function ActorDetailPage({
               </motion.div>
             ))}
           </div>
+          )}
         </div>
       </div>
     </div>

@@ -12,8 +12,8 @@ export const MOCK_ACTORS: Actor[] = [
     backdropUrl: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1600&q=80",
     additionalFilms: ["Alchemy of Souls", "Live On"],
     filmography: [
-      { id: "f-sg1", title: "Study Group", year: 2025, rating: 9.4, posterUrl: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=400" },
-      { id: "f-aos", title: "Alchemy of Souls", year: 2022, rating: 8.8, posterUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400" },
+      { id: "f-sg1", title: "Study Group", year: 2025, rating: 9.4, posterUrl: "/movie-pic/Crofilm.jpg" },
+      { id: "f-aos", title: "Alchemy of Souls", year: 2022, rating: 8.8, posterUrl: "/movie-pic/The_Night_Curse_of_Reatrei.jpeg" },
     ]
   },
   {
@@ -27,8 +27,8 @@ export const MOCK_ACTORS: Actor[] = [
     backdropUrl: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1600&q=80",
     additionalFilms: ["Duty After School"],
     filmography: [
-      { id: "f-sg2", title: "Study Group", year: 2025, rating: 9.4, posterUrl: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=400" },
-      { id: "f-das", title: "Duty After School", year: 2023, rating: 8.2, posterUrl: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=400" }
+      { id: "f-sg2", title: "Study Group", year: 2025, rating: 9.4, posterUrl: "/movie-pic/Crofilm.jpg" },
+      { id: "f-das", title: "Duty After School", year: 2023, rating: 8.2, posterUrl: "/movie-pic/MV5BNjk3YzQzOTktM2FmYy00ODA3LTg3YzktNDkzYjY0NzdhNzdlXkEyXkFqcGc@._V1_.jpg" }
     ]
   },
   {
@@ -41,7 +41,7 @@ export const MOCK_ACTORS: Actor[] = [
     avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
     backdropUrl: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1600&q=80",
     filmography: [
-      { id: "f-sg3", title: "Study Group", year: 2025, rating: 9.4, posterUrl: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=400" }
+      { id: "f-sg3", title: "Study Group", year: 2025, rating: 9.4, posterUrl: "/movie-pic/Crofilm.jpg" }
     ]
   },
   {
@@ -54,7 +54,7 @@ export const MOCK_ACTORS: Actor[] = [
     avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80",
     backdropUrl: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1600&q=80",
     filmography: [
-      { id: "f-sg4", title: "Study Group", year: 2025, rating: 9.4, posterUrl: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=400" }
+      { id: "f-sg4", title: "Study Group", year: 2025, rating: 9.4, posterUrl: "/movie-pic/Crofilm.jpg" }
     ]
   },
   {
@@ -67,7 +67,7 @@ export const MOCK_ACTORS: Actor[] = [
     avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600",
     backdropUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1200",
     filmography: [
-      { id: "f1", title: "Stellar Requiem", year: 2024, rating: 8.5, posterUrl: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=400" },
+      { id: "f1", title: "Stellar Requiem", year: 2024, rating: 8.5, posterUrl: "/movie-pic/Crofilm.jpg" },
     ]
   },
   {
@@ -81,10 +81,10 @@ export const MOCK_ACTORS: Actor[] = [
     backdropUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1200",
     additionalFilms: ["Crimson Harbinger"],
     filmography: [
-      { id: "f1", title: "Shadow Protocol", year: 2024, rating: 8.5, posterUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=400" },
-      { id: "f2", title: "Crimson Harbinger", year: 2024, rating: 8.4, posterUrl: "https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=400" },
-      { id: "f3", title: "Dark Meridian", year: 2023, rating: 7.2, posterUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=400" },
-      { id: "f4", title: "The Glass Garden", year: 2023, rating: 8.5, posterUrl: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=400" }
+      { id: "f1", title: "Shadow Protocol", year: 2024, rating: 8.5, posterUrl: "/movie-pic/The_Night_Curse_of_Reatrei.jpeg" },
+      { id: "f2", title: "Crimson Harbinger", year: 2024, rating: 8.4, posterUrl: "/movie-pic/photo_2024-05-21 18_01_22.avif" },
+      { id: "f3", title: "Dark Meridian", year: 2023, rating: 7.2, posterUrl: "/movie-pic/images.jpg" },
+      { id: "f4", title: "The Glass Garden", year: 2023, rating: 8.5, posterUrl: "/movie-pic/images (1).jpg" }
     ]
   },
   {

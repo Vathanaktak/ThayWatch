@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { GlowBadge } from "@/components/ui/GlowBadge";
 import { ShowDetails } from "../types";
+import { useTranslations } from "@/i18n/navigation";
 
 interface HeroSectionProps {
   show: ShowDetails;
@@ -30,6 +31,7 @@ export function HeroSection({
   onNextBanner,
 }: HeroSectionProps) {
   const router = useRouter();
+  const t = useTranslations("landing");
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -242,7 +244,9 @@ export function HeroSection({
           <span className="text-slate-500">•</span>
           <span>{show.year}</span>
           <span className="text-slate-500">•</span>
-          <span>{show.episodes} Episodes</span>
+          <span>
+            {show.episodes} {t("episodes")}
+          </span>
 
           <span className="text-slate-500 hidden sm:inline">•</span>
           <div className="hidden sm:flex items-center gap-1.5 flex-wrap">
@@ -282,7 +286,7 @@ export function HeroSection({
             className="flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-rose-600 via-rose-500 to-amber-500 hover:from-rose-500 hover:to-amber-400 text-white font-extrabold text-xs uppercase tracking-wider transition-all duration-300 shadow-[0_0_30px_rgba(244,63,94,0.55)] cursor-pointer"
           >
             <Play className="w-4 h-4 fill-white" />
-            <span>WATCH NOW</span>
+            <span>{t("watchNow")}</span>
           </motion.button>
 
           <motion.button
@@ -297,7 +301,7 @@ export function HeroSection({
             }`}
           >
             <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? "fill-current" : ""}`} />
-            <span>{isBookmarked ? "In Watchlist" : "Watchlist"}</span>
+            <span>{isBookmarked ? t("inWatchlist") : t("watchlist")}</span>
           </motion.button>
 
           <motion.button
@@ -308,7 +312,7 @@ export function HeroSection({
             className="flex items-center gap-1.5 px-4 py-3 rounded-full border border-white/20 bg-black/60 text-white hover:border-rose-500 hover:text-rose-400 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
           >
             <Tv className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Episodes</span>
+            <span className="hidden sm:inline">{t("episodes")}</span>
           </motion.button>
 
           <motion.button
@@ -316,9 +320,9 @@ export function HeroSection({
             whileTap={{ scale: 0.92 }}
             type="button"
             onClick={handleShare}
-            aria-label="Share show"
+            aria-label={t("share")}
             className="p-3 rounded-full border border-white/20 bg-black/60 text-slate-300 hover:text-white hover:border-white/40 transition-all cursor-pointer"
-            title="Share"
+            title={t("share")}
           >
             {copied ? (
               <Check className="w-4 h-4 text-emerald-400" />

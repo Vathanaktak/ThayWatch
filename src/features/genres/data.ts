@@ -17,7 +17,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2024,
         rating: 8.1,
         posterUrl:
-          "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600&q=80",
+          "/movie-pic/Crofilm.jpg",
       },
       {
         id: "act-2",
@@ -25,7 +25,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2024,
         rating: 7.4,
         posterUrl:
-          "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&q=80",
+          "/movie-pic/The_Night_Curse_of_Reatrei.jpeg",
       },
       {
         id: "act-3",
@@ -33,7 +33,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2024,
         rating: 7.9,
         posterUrl:
-          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80",
+          "/movie-pic/MV5BNjk3YzQzOTktM2FmYy00ODA3LTg3YzktNDkzYjY0NzdhNzdlXkEyXkFqcGc@._V1_.jpg",
       },
     ],
   },
@@ -53,7 +53,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2023,
         rating: 8.5,
         posterUrl:
-          "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80",
+          "/movie-pic/Bormey.2e16d0ba.fill-960x540.jpg",
       },
       {
         id: "adv-2",
@@ -61,7 +61,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2024,
         rating: 7.8,
         posterUrl:
-          "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80",
+          "/movie-pic/photo_2024-05-21 18_01_22.avif",
       },
       {
         id: "adv-3",
@@ -69,7 +69,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2022,
         rating: 8.0,
         posterUrl:
-          "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=600&q=80",
+          "/movie-pic/images.jpg",
       },
     ],
   },
@@ -89,7 +89,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2023,
         rating: 8.8,
         posterUrl:
-          "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=600&q=80",
+          "/movie-pic/images (1).jpg",
       },
       {
         id: "ani-2",
@@ -97,7 +97,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2024,
         rating: 8.2,
         posterUrl:
-          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80",
+          "/movie-pic/images (2).jpg",
       },
       {
         id: "ani-3",
@@ -105,7 +105,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2023,
         rating: 8.0,
         posterUrl:
-          "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80",
+          "/movie-pic/images (3).jpg",
       },
     ],
   },
@@ -125,7 +125,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2024,
         rating: 7.6,
         posterUrl:
-          "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=600&q=80",
+          "/movie-pic/e8798a_22d5862ea7824ae0ac17770eb85ffe71~mv2.avif",
       },
       {
         id: "com-2",
@@ -133,7 +133,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2023,
         rating: 7.8,
         posterUrl:
-          "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600&q=80",
+          "/movie-pic/b37c149afd8a46f569923e734bbe9ad1.jpg",
       },
       {
         id: "com-3",
@@ -141,7 +141,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2024,
         rating: 7.4,
         posterUrl:
-          "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=600&q=80",
+          "/movie-pic/Crofilm.jpg",
       },
     ],
   },
@@ -161,7 +161,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2023,
         rating: 8.3,
         posterUrl:
-          "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&q=80",
+          "/movie-pic/The_Night_Curse_of_Reatrei.jpeg",
       },
       {
         id: "crm-2",
@@ -169,7 +169,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2024,
         rating: 7.9,
         posterUrl:
-          "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=600&q=80",
+          "/movie-pic/MV5BNjk3YzQzOTktM2FmYy00ODA3LTg3YzktNDkzYjY0NzdhNzdlXkEyXkFqcGc@._V1_.jpg",
       },
       {
         id: "crm-3",
@@ -177,7 +177,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2022,
         rating: 8.1,
         posterUrl:
-          "https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?w=600&q=80",
+          "/movie-pic/Bormey.2e16d0ba.fill-960x540.jpg",
       },
     ],
   },
@@ -197,7 +197,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2022,
         rating: 8.5,
         posterUrl:
-          "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80",
+          "/movie-pic/photo_2024-05-21 18_01_22.avif",
       },
       {
         id: "drm-2",
@@ -205,7 +205,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2023,
         rating: 8.2,
         posterUrl:
-          "https://images.unsplash.com/photo-1518173946687-a4c8a383392e?w=600&q=80",
+          "/movie-pic/images.jpg",
       },
       {
         id: "drm-3",
@@ -213,7 +213,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2024,
         rating: 7.9,
         posterUrl:
-          "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=600&q=80",
+          "/movie-pic/images (1).jpg",
       },
     ],
   },
@@ -233,7 +233,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2024,
         rating: 7.5,
         posterUrl:
-          "https://images.unsplash.com/photo-1509281373149-e957c6296406?w=600&q=80",
+          "/movie-pic/images (2).jpg",
       },
       {
         id: "hor-2",
@@ -241,7 +241,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2023,
         rating: 7.1,
         posterUrl:
-          "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&q=80",
+          "/movie-pic/images (3).jpg",
       },
       {
         id: "hor-3",
@@ -249,7 +249,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2024,
         rating: 7.8,
         posterUrl:
-          "https://images.unsplash.com/photo-1514539079130-25950c84af65?w=600&q=80",
+          "/movie-pic/e8798a_22d5862ea7824ae0ac17770eb85ffe71~mv2.avif",
       },
     ],
   },
@@ -269,7 +269,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2023,
         rating: 8.3,
         posterUrl:
-          "https://images.unsplash.com/photo-1518173946687-a4c8a383392e?w=600&q=80",
+          "/movie-pic/b37c149afd8a46f569923e734bbe9ad1.jpg",
       },
       {
         id: "rom-2",
@@ -277,7 +277,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2024,
         rating: 7.6,
         posterUrl:
-          "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80",
+          "/movie-pic/Crofilm.jpg",
       },
       {
         id: "rom-3",
@@ -285,7 +285,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2022,
         rating: 8.0,
         posterUrl:
-          "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80",
+          "/movie-pic/The_Night_Curse_of_Reatrei.jpeg",
       },
     ],
   },
@@ -305,7 +305,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2024,
         rating: 8.7,
         posterUrl:
-          "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&q=80",
+          "/movie-pic/MV5BNjk3YzQzOTktM2FmYy00ODA3LTg3YzktNDkzYjY0NzdhNzdlXkEyXkFqcGc@._V1_.jpg",
       },
       {
         id: "sci-2",
@@ -313,7 +313,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2023,
         rating: 8.2,
         posterUrl:
-          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80",
+          "/movie-pic/Bormey.2e16d0ba.fill-960x540.jpg",
       },
       {
         id: "sci-3",
@@ -321,7 +321,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2024,
         rating: 7.6,
         posterUrl:
-          "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&q=80",
+          "/movie-pic/photo_2024-05-21 18_01_22.avif",
       },
     ],
   },
@@ -341,7 +341,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2024,
         rating: 8.4,
         posterUrl:
-          "https://images.unsplash.com/photo-1514539079130-25950c84af65?w=600&q=80",
+          "/movie-pic/images.jpg",
       },
       {
         id: "thr-2",
@@ -349,7 +349,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2023,
         rating: 7.7,
         posterUrl:
-          "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&q=80",
+          "/movie-pic/images (1).jpg",
       },
       {
         id: "thr-3",
@@ -357,7 +357,7 @@ export const INITIAL_GENRES: Genre[] = [
         year: 2024,
         rating: 8.0,
         posterUrl:
-          "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600&q=80",
+          "/movie-pic/images (2).jpg",
       },
     ],
   },

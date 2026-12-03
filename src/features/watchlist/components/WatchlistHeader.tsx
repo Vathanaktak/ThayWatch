@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { Bookmark, Clock, Film, Sparkles, ArrowRight } from "lucide-react";
+import { Bookmark, Clock, Film, ArrowRight } from "lucide-react";
+import { useTranslations } from "@/i18n/navigation";
 
 interface WatchlistHeaderProps {
   count: number;
 }
 
 export function WatchlistHeader({ count }: WatchlistHeaderProps) {
+  const t = useTranslations("watchlist");
   const estimatedHours = count * 2;
 
   return (
@@ -15,30 +17,38 @@ export function WatchlistHeader({ count }: WatchlistHeaderProps) {
       <div>
         <div className="flex items-center gap-2 text-amber-500 font-bold text-xs uppercase tracking-wider mb-1">
           <Bookmark className="w-3.5 h-3.5 fill-amber-500" />
-          <span>Personal Queue</span>
+          <span>{t("personalQueue")}</span>
         </div>
 
         <h1 className="text-3xl sm:text-4xl font-serif font-bold text-slate-900 dark:text-white tracking-tight">
-          My Watchlist
+          {t("title")}
         </h1>
 
         <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Keep track of films you want to experience, review, and enjoy anytime.
+          {t("subtitle")}
         </p>
       </div>
 
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs shadow-sm">
           <Film className="w-4 h-4 text-amber-500" />
-          <span className="text-slate-500 dark:text-slate-400">Total:</span>
-          <span className="font-bold text-slate-900 dark:text-white">{count} {count === 1 ? "film" : "films"}</span>
+          <span className="text-slate-500 dark:text-slate-400">
+            {t("total")}
+          </span>
+          <span className="font-bold text-slate-900 dark:text-white">
+            {count} {count === 1 ? t("film") : t("films")}
+          </span>
         </div>
 
         {count > 0 && (
           <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs shadow-sm">
             <Clock className="w-4 h-4 text-amber-500" />
-            <span className="text-slate-500 dark:text-slate-400">Est. Watch Time:</span>
-            <span className="font-bold text-slate-900 dark:text-white">~{estimatedHours}h</span>
+            <span className="text-slate-500 dark:text-slate-400">
+              {t("estWatchTime")}
+            </span>
+            <span className="font-bold text-slate-900 dark:text-white">
+              ~{estimatedHours}h
+            </span>
           </div>
         )}
 
@@ -46,7 +56,7 @@ export function WatchlistHeader({ count }: WatchlistHeaderProps) {
           href="/movies"
           className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors shadow-sm cursor-pointer"
         >
-          <span>Discover More</span>
+          <span>{t("discoverMore")}</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>

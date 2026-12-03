@@ -19,6 +19,7 @@ import {
 import { INITIAL_MOVIES } from "@/features/movies/data";
 import { INITIAL_GENRES } from "@/features/genres/data";
 import { MOCK_ACTORS } from "@/features/actors/service";
+import { getStoredUser } from "@/features/auth/hooks/useLogin";
 
 export type SearchCategory =
   | "all"
@@ -288,6 +289,15 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
   const handleSelect = (item: SearchResultItem) => {
     onClose();
+    const user = getStoredUser();
+    const isPublicRoute =
+      item.href === "/" ||
+      item.href === "/login" ||
+      item.href === "/register";
+    if (!user && !isPublicRoute) {
+      router.push(`/login?redirect=${encodeURIComponent(item.href)}`);
+      return;
+    }
     router.push(item.href);
   };
 

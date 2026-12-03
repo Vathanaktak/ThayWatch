@@ -1,6 +1,7 @@
 "use client";
 
 import { Search, Filter } from "lucide-react";
+import { useTranslations } from "@/i18n/navigation";
 
 interface GenreFilterBarProps {
   searchQuery: string;
@@ -15,6 +16,14 @@ export function GenreFilterBar({
   filterMode,
   onFilterModeChange,
 }: GenreFilterBarProps) {
+  const t = useTranslations("genres");
+
+  const getModeLabel = (mode: "all" | "has-films" | "empty") => {
+    if (mode === "has-films") return t("withFilms");
+    if (mode === "empty") return t("empty");
+    return t("all");
+  };
+
   return (
     <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white/80 dark:bg-slate-900/40 p-3 rounded-2xl border border-slate-200 dark:border-slate-800/80 backdrop-blur-sm mb-6 shadow-sm dark:shadow-none">
       {/* Search Input */}
@@ -24,7 +33,7 @@ export function GenreFilterBar({
           type="text"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Search categories..."
+          placeholder={t("searchPlaceholder")}
           className="w-full pl-9 pr-4 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-500/80 transition-colors"
         />
       </div>
@@ -33,7 +42,7 @@ export function GenreFilterBar({
       <div className="flex items-center gap-1 w-full sm:w-auto overflow-x-auto">
         <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mr-2">
           <Filter className="w-3.5 h-3.5" />
-          <span>Show:</span>
+          <span>{t("show")}</span>
         </div>
 
         {(["all", "has-films", "empty"] as const).map((mode) => (
@@ -46,7 +55,7 @@ export function GenreFilterBar({
                 : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/50"
             }`}
           >
-            {mode === "has-films" ? "With Films" : mode}
+            {getModeLabel(mode)}
           </button>
         ))}
       </div>

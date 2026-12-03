@@ -4,12 +4,15 @@ import { motion } from "framer-motion";
 import { Users } from "lucide-react";
 import { Actor } from "../types";
 import { ActorCard } from "./ActorCard";
+import { useTranslations } from "@/i18n/navigation";
 
 interface ActorGridProps {
   actors: Actor[];
 }
 
 export function ActorGrid({ actors }: ActorGridProps) {
+  const t = useTranslations("actors");
+
   if (actors.length === 0) {
     return (
       <div className="py-20 px-4 text-center border border-dashed rounded-3xl border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/30 flex flex-col items-center justify-center gap-3">
@@ -18,10 +21,10 @@ export function ActorGrid({ actors }: ActorGridProps) {
         </div>
         <div>
           <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
-            No actors found
+            {t("noActorsFound")}
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Try searching for a different name, nationality, or known title.
+            {t("noActorsSubtitle")}
           </p>
         </div>
       </div>

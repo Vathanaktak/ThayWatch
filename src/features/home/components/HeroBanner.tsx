@@ -15,6 +15,7 @@ import { Movie } from "@/features/home/type";
 import { FEATURED_HERO_MOVIES, HERO_MOVIE } from "@/features/home/mock-up";
 import { WatchModal } from "./WatchModal";
 import { AnimatePresence, motion } from "framer-motion";
+import { useTranslations } from "@/i18n/navigation";
 
 interface HeroBannerProps {
   movie?: Movie;
@@ -22,6 +23,7 @@ interface HeroBannerProps {
 }
 
 export function HeroBanner({ movie, movies }: HeroBannerProps) {
+  const t = useTranslations("home");
   // Candidate pool of movies to cycle through
   const heroMovies = useMemo(() => {
     if (movies && movies.length > 0) return movies;
@@ -175,7 +177,7 @@ export function HeroBanner({ movie, movies }: HeroBannerProps) {
           <div className="flex items-center gap-2">
             <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xs border border-amber-500/30 backdrop-blur-md">
               <Sparkles className="w-3.5 h-3.5 fill-amber-400" />
-              Featured Spotlight
+              {t("featuredSpotlight")}
             </span>
           </div>
 
@@ -268,7 +270,7 @@ export function HeroBanner({ movie, movies }: HeroBannerProps) {
                     className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition-all shadow-lg shadow-amber-500/30 active:scale-95 cursor-pointer"
                   >
                     <Play className="w-4 h-4 fill-slate-950" />
-                    Watch Trailer
+                    {t("watchTrailer")}
                   </button>
 
                   <button
@@ -283,7 +285,7 @@ export function HeroBanner({ movie, movies }: HeroBannerProps) {
                     <Bookmark
                       className={`w-4 h-4 ${isBookmarked ? "fill-current" : ""}`}
                     />
-                    {isBookmarked ? "In Watchlist" : "Add to Watchlist"}
+                    {isBookmarked ? t("inWatchlist") : t("addToWatchlist")}
                   </button>
 
                   <button
@@ -308,7 +310,7 @@ export function HeroBanner({ movie, movies }: HeroBannerProps) {
                     onClick={handleNext}
                     className="flex lg:hidden items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-white/10 text-xs font-semibold text-slate-300 hover:text-white transition-colors"
                   >
-                    <span className="text-amber-400 font-bold">Next:</span>
+                    <span className="text-amber-400 font-bold">{t("next")}</span>
                     <span className="truncate max-w-[110px]">
                       {nextMovie.title}
                     </span>
@@ -328,7 +330,7 @@ export function HeroBanner({ movie, movies }: HeroBannerProps) {
             <div className="flex items-center justify-between text-[11px] font-bold">
               <span className="flex items-center gap-1.5 uppercase tracking-wider text-amber-400">
                 <Sparkles className="w-3 h-3 fill-amber-400" />
-                Up Next in {secondsRemaining}s
+                {t("upNextIn", { seconds: secondsRemaining })}
               </span>
               <span className="p-1 rounded-full bg-slate-800 group-hover/next:bg-amber-500 group-hover/next:text-slate-950 text-white transition-colors">
                 <ChevronRight className="w-3.5 h-3.5" />

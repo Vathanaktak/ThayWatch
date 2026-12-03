@@ -103,8 +103,7 @@ export function UserProfileDashboard() {
       title: newMovie.title,
       year: Number.parseInt(newMovie.year, 10) || 2024,
       rating: Number.parseFloat(newMovie.rating) || 8.0,
-      image:
-        "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&q=80&w=400",
+      image: "/movie-pic/Crofilm.jpg",
       genre: newMovie.genre || "Drama",
       watchedDate: "Just now",
     };

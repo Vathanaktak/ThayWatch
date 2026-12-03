@@ -4,7 +4,9 @@ import React, { useMemo } from "react";
 import { motion } from "framer-motion";
 import { ChevronRight, Star, Sparkles, Film as FilmIcon } from "lucide-react";
 import { Genre } from "../types";
+import { getTranslatedGenreTitle } from "../translateGenre";
 import { INITIAL_MOVIES } from "@/features/movies/data";
+import { useTranslations } from "@/i18n/navigation";
 
 interface GenreCardProps {
   genre: Genre;
@@ -12,6 +14,9 @@ interface GenreCardProps {
 }
 
 export function GenreCard({ genre, onClick }: GenreCardProps) {
+  const t = useTranslations("genres");
+  const displayTitle = getTranslatedGenreTitle(genre.id, genre.title, t);
+
   // Use genre.films if available, otherwise match from INITIAL_MOVIES
   const previewFilms = useMemo(() => {
     if (genre.films && genre.films.length > 0) {
@@ -57,15 +62,15 @@ export function GenreCard({ genre, onClick }: GenreCardProps) {
 
       {/* Top Header: Genre Icon, Title & Stats Badge */}
       <div className="relative z-10 flex items-start justify-between gap-3">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0">
           <div
-            className={`w-12 h-12 rounded-2xl flex items-center justify-center text-2xl border shadow-inner transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:shadow-amber-500/20 ${genre.badgeBg} ${genre.badgeText}`}
+            className={`w-12 h-12 rounded-2xl shrink-0 flex items-center justify-center text-2xl border shadow-inner transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:shadow-amber-500/20 ${genre.badgeBg} ${genre.badgeText}`}
           >
             {genre.icon}
           </div>
-          <div>
-            <h3 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 group-hover:text-amber-500 dark:group-hover:text-amber-400 transition-colors">
-              {genre.title}
+          <div className="min-w-0">
+            <h3 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 group-hover:text-amber-500 dark:group-hover:text-amber-400 transition-colors truncate">
+              {displayTitle}
             </h3>
             {topFilm && (
               <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[130px] sm:max-w-[150px] flex items-center gap-1 mt-0.5">
@@ -78,13 +83,13 @@ export function GenreCard({ genre, onClick }: GenreCardProps) {
 
         {/* Film Count Pill Badge */}
         <div
-          className={`flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold border backdrop-blur-md transition-all duration-300 group-hover:scale-105 ${
+          className={`shrink-0 flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold border backdrop-blur-md transition-all duration-300 group-hover:scale-105 ${
             genre.badgeBg
           } ${genre.countColor || genre.badgeText}`}
         >
           <Sparkles className="w-3 h-3 opacity-70 group-hover:rotate-45 transition-transform duration-300" />
           <span>
-            {totalFilms} {totalFilms === 1 ? "Film" : "Films"}
+            {totalFilms} {totalFilms === 1 ? t("filmSingular") : t("filmPlural")}
           </span>
         </div>
       </div>
@@ -95,23 +100,18 @@ export function GenreCard({ genre, onClick }: GenreCardProps) {
           <div className="relative h-20 w-full flex items-center justify-center py-2">
             <div className="relative flex items-center justify-center w-48">
               {previewFilms.map((film, index) => {
-                // Calculation for 3D card fan animation on hover
-                // Film 0: left tilt, Film 1: center lift, Film 2: right tilt
                 let positionClasses = "";
                 let hoverClasses = "";
 
                 if (index === 0) {
-                  // Left card
                   positionClasses = "-translate-x-6 z-10 rotate-[-4deg]";
                   hoverClasses =
                     "group-hover:-translate-x-12 group-hover:-rotate-12 group-hover:scale-105 group-hover:shadow-amber-500/20";
                 } else if (index === 1) {
-                  // Center card (on top)
                   positionClasses = "z-20 scale-100";
                   hoverClasses =
                     "group-hover:-translate-y-2 group-hover:scale-110 group-hover:z-30 group-hover:ring-2 group-hover:ring-amber-400 dark:group-hover:ring-amber-400 group-hover:shadow-2xl group-hover:shadow-amber-500/30";
                 } else if (index === 2) {
-                  // Right card
                   positionClasses = "translate-x-6 z-10 rotate-[4deg]";
                   hoverClasses =
                     "group-hover:translate-x-12 group-hover:rotate-12 group-hover:scale-105 group-hover:shadow-amber-500/20";
@@ -127,7 +127,6 @@ export function GenreCard({ genre, onClick }: GenreCardProps) {
                       alt={film.title}
                       className="w-full h-full object-cover group-hover:brightness-105 transition-all duration-300"
                     />
-                    {/* Small rating tag on hovered poster */}
                     <div className="absolute bottom-1 right-1 flex items-center gap-0.5 px-1 py-0.2 rounded bg-black/70 backdrop-blur-xs text-[9px] font-bold text-amber-400">
                       ★ {film.rating}
                     </div>
@@ -139,7 +138,7 @@ export function GenreCard({ genre, onClick }: GenreCardProps) {
         ) : (
           <div className="flex items-center gap-2 text-xs text-slate-400 dark:text-slate-500 py-3">
             <FilmIcon className="w-4 h-4 opacity-50" />
-            <span>No films yet</span>
+            <span>{t("noFilmsYet")}</span>
           </div>
         )}
       </div>
@@ -147,7 +146,7 @@ export function GenreCard({ genre, onClick }: GenreCardProps) {
       {/* Bottom Footer Action with smooth hover button */}
       <div className="relative z-10 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
         <span className="flex items-center gap-1.5 font-medium">
-          <span>Explore Collection</span>
+          <span>{t("exploreCollection")}</span>
           <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 group-hover:bg-amber-500/20 group-hover:text-amber-500 transition-colors">
             {totalFilms}
           </span>

@@ -7,18 +7,28 @@ import { ActorGrid } from "@/features/actors/components/ActorGrid";
 import { AddActorModal } from "@/features/actors/components/AddActorModal";
 import { MOCK_ACTORS } from "@/features/actors/service";
 import { Actor } from "@/features/actors/types";
+import { getTranslatedNationality } from "@/features/actors/translateActor";
+import { useTranslations } from "@/i18n/navigation";
 
 export default function DirectoryPage() {
+  const t = useTranslations("actors");
   const [actors, setActors] = useState<Actor[]>(MOCK_ACTORS);
   const [searchQuery, setSearchQuery] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const filteredActors = actors.filter(
-    (actor) =>
-      actor.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      actor.nationality.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      actor.knownFor.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
+  const query = searchQuery.toLowerCase();
+  const filteredActors = actors.filter((actor) => {
+    const localizedNat = getTranslatedNationality(
+      actor.nationality,
+      t,
+    ).toLowerCase();
+    return (
+      actor.name.toLowerCase().includes(query) ||
+      actor.nationality.toLowerCase().includes(query) ||
+      localizedNat.includes(query) ||
+      actor.knownFor.toLowerCase().includes(query)
+    );
+  });
 
   const handleAddActor = (newActor: Actor) => {
     setActors((prev) => [newActor, ...prev]);
@@ -31,10 +41,10 @@ export default function DirectoryPage() {
         <header className="flex items-center justify-between">
           <div>
             <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight">
-              Actors
+              {t("title")}
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Discover the talent behind the films
+              {t("subtitle")}
             </p>
           </div>
           <div className="flex items-center gap-3">
@@ -42,7 +52,7 @@ export default function DirectoryPage() {
               onClick={() => setIsModalOpen(true)}
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors cursor-pointer shadow-md"
             >
-              <Plus className="w-4 h-4" /> Add Actor
+              <Plus className="w-4 h-4" /> {t("addActor")}
             </button>
           </div>
         </header>

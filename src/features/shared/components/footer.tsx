@@ -1,7 +1,54 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import {
+  getStoredUser,
+  type DemoAccount,
+} from "@/features/auth/hooks/useLogin";
+import { useTranslations } from "@/i18n/navigation";
 
 export function Footer() {
+  const t = useTranslations("footer");
+  const router = useRouter();
+  const [mounted, setMounted] = useState(false);
+  const [user, setUser] = useState<DemoAccount | null>(null);
+
+  useEffect(() => {
+    const frameId = window.requestAnimationFrame(() => {
+      setMounted(true);
+      setUser(getStoredUser());
+    });
+
+    const syncUser = () => setUser(getStoredUser());
+    window.addEventListener("storage", syncUser);
+    window.addEventListener("ThayWatch-session-changed", syncUser);
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener("storage", syncUser);
+      window.removeEventListener("ThayWatch-session-changed", syncUser);
+    };
+  }, []);
+
+  const currentUser = mounted ? user : null;
+
+  const getProtectedHref = (href: string) =>
+    currentUser ? href : `/login?redirect=${encodeURIComponent(href)}`;
+
+  const handleProtectedClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    const activeUser = user ?? getStoredUser();
+    if (!activeUser) {
+      e.preventDefault();
+      router.push(`/login?redirect=${encodeURIComponent(href)}`);
+    }
+  };
+
   return (
     <footer className="w-full border-t border-slate-200 dark:border-slate-800/60 bg-white dark:bg-[#070709] text-slate-600 dark:text-slate-400 text-xs py-12 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
@@ -18,64 +65,67 @@ export function Footer() {
               />
             </Link>
             <p className="text-slate-500 dark:text-slate-400 max-w-sm text-xs leading-relaxed">
-              Your cinematic universe. Discover, track, and celebrate great
-              films.
+              {t("tagline")}
             </p>
           </div>
 
-          {/* Links Column 1 */}
+          {/* Links Column 1: Browse */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-300">
-              Browse
+              {t("browse")}
             </h4>
             <ul className="space-y-2">
               <li>
                 <Link
-                  href="/home"
+                  href={getProtectedHref("/home")}
+                  onClick={(e) => handleProtectedClick(e, "/home")}
                   className="hover:text-amber-500 transition-colors"
                 >
-                  Home
+                  {t("home")}
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/movies"
+                  href={getProtectedHref("/movies")}
+                  onClick={(e) => handleProtectedClick(e, "/movies")}
                   className="hover:text-amber-500 transition-colors"
                 >
-                  Movies
+                  {t("movies")}
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/genres"
+                  href={getProtectedHref("/genres")}
+                  onClick={(e) => handleProtectedClick(e, "/genres")}
                   className="hover:text-amber-500 transition-colors"
                 >
-                  Genres
+                  {t("genres")}
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/actors"
+                  href={getProtectedHref("/actors")}
+                  onClick={(e) => handleProtectedClick(e, "/actors")}
                   className="hover:text-amber-500 transition-colors"
                 >
-                  Actors
+                  {t("actors")}
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Links Column 2 */}
+          {/* Links Column 2: Account */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-300">
-              Account
+              {t("account")}
             </h4>
             <ul className="space-y-2">
               <li>
                 <Link
-                  href="/signin"
+                  href="/login"
                   className="hover:text-amber-500 transition-colors"
                 >
-                  Sign In
+                  {t("signIn")}
                 </Link>
               </li>
               <li>
@@ -83,56 +133,61 @@ export function Footer() {
                   href="/register"
                   className="hover:text-amber-500 transition-colors"
                 >
-                  Register
+                  {t("register")}
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/profile"
+                  href={getProtectedHref("/profiles")}
+                  onClick={(e) => handleProtectedClick(e, "/profiles")}
                   className="hover:text-amber-500 transition-colors"
                 >
-                  Profile
+                  {t("profile")}
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/watchlist"
+                  href={getProtectedHref("/watchlist")}
+                  onClick={(e) => handleProtectedClick(e, "/watchlist")}
                   className="hover:text-amber-500 transition-colors"
                 >
-                  Watchlist
+                  {t("watchlist")}
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Links Column 3 */}
+          {/* Links Column 3: More */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-300">
-              More
+              {t("more")}
             </h4>
             <ul className="space-y-2">
               <li>
                 <Link
-                  href="/favorites"
+                  href={getProtectedHref("/watchlist")}
+                  onClick={(e) => handleProtectedClick(e, "/watchlist")}
                   className="hover:text-amber-500 transition-colors"
                 >
-                  Favorites
+                  {t("favorites")}
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/history"
+                  href={getProtectedHref("/profiles")}
+                  onClick={(e) => handleProtectedClick(e, "/profiles")}
                   className="hover:text-amber-500 transition-colors"
                 >
-                  Watch History
+                  {t("watchHistory")}
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/search"
+                  href={getProtectedHref("/movies")}
+                  onClick={(e) => handleProtectedClick(e, "/movies")}
                   className="hover:text-amber-500 transition-colors"
                 >
-                  Search
+                  {t("search")}
                 </Link>
               </li>
             </ul>
@@ -141,8 +196,8 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-6 border-t border-slate-200 dark:border-slate-800/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
-          <p>© 2024 ThayWatch. All rights reserved.</p>
-          <p>Movie data is fictional and for demonstration purposes only.</p>
+          <p>{t("copyright")}</p>
+          <p>{t("disclaimer")}</p>
         </div>
       </div>
     </footer>

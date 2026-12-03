@@ -6,8 +6,10 @@ import { Input } from "./Input";
 import { Button } from "@/components/ui/Button";
 import { useLogin } from "../hooks/useLogin";
 import { DemoUserBanner } from "./DemoUserBanner";
+import { useTranslations } from "@/i18n/navigation";
 
 export function LoginForm() {
+  const t = useTranslations("auth");
   const {
     form,
     onSubmit,
@@ -37,7 +39,7 @@ export function LoginForm() {
         )}
 
         <Input
-          label="Email"
+          label={t("email")}
           type="email"
           placeholder="you@example.com"
           error={errors.email}
@@ -45,7 +47,7 @@ export function LoginForm() {
         />
 
         <Input
-          label="Password"
+          label={t("password")}
           type="password"
           placeholder="••••••••"
           error={errors.password}
@@ -59,30 +61,30 @@ export function LoginForm() {
               className="w-4 h-4 rounded border-slate-300 bg-white text-amber-500 focus:ring-amber-400 focus:ring-offset-0 dark:border-slate-700 dark:bg-[#121422]"
               {...register("rememberMe")}
             />
-            <span>Remember me</span>
+            <span>{t("rememberMe")}</span>
           </label>
 
           <Link
             href="/forgot-password"
             className="text-amber-600 hover:text-amber-700 font-semibold hover:underline dark:text-[#facc15] dark:hover:text-amber-300 transition-colors"
           >
-            Forgot password?
+            {t("forgotPassword")}
           </Link>
         </div>
 
         <div className="pt-2">
           <Button type="submit" isLoading={isSubmitting}>
-            Sign In
+            {t("signIn")}
           </Button>
         </div>
 
         <p className="text-center text-xs text-slate-600 dark:text-slate-400 font-medium pt-3">
-          Don&apos;t have an account?{" "}
+          {t("noAccount")}{" "}
           <Link
             href="/register"
             className="text-amber-600 hover:text-amber-700 font-bold hover:underline dark:text-[#facc15] dark:hover:text-amber-300 transition-colors"
           >
-            Create one
+            {t("createOne")}
           </Link>
         </p>
       </form>

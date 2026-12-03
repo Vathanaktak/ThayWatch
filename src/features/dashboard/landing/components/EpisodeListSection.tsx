@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { GlowBadge } from "@/components/ui/GlowBadge";
 import { getStoredUser } from "@/features/auth/hooks/useLogin";
 import { Episode } from "../types";
+import { useTranslations } from "@/i18n/navigation";
 
 interface EpisodeListSectionProps {
   episodes?: Episode[];
@@ -18,6 +19,7 @@ export function EpisodeListSection({
   onPlayEpisode,
 }: EpisodeListSectionProps) {
   const router = useRouter();
+  const t = useTranslations("landing");
 
   if (!episodes || episodes.length === 0) return null;
 
@@ -44,16 +46,16 @@ export function EpisodeListSection({
           <div className="flex items-center gap-2">
             <GlowBadge variant="amber">
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-              <span>Episodes Guide</span>
+              <span>{t("episodesGuide")}</span>
             </GlowBadge>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Season 1 • Full episodes with Korean audio & multi-language subtitles
+            {t("episodesSubtitle")}
           </p>
         </div>
 
         <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-          Showing {episodes.length} Episodes
+          {t("showingEpisodes", { count: episodes.length })}
         </div>
       </motion.div>
 
@@ -109,7 +111,7 @@ export function EpisodeListSection({
               </div>
 
               <div className="pt-2 flex items-center justify-between text-[11px] text-rose-600 dark:text-rose-400 font-semibold">
-                <span>Watch Episode</span>
+                <span>{t("watchEpisode")}</span>
                 <Play className="w-3 h-3 fill-current" />
               </div>
             </div>

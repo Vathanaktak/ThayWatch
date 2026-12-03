@@ -15,7 +15,7 @@ const addFilmSchema = z.object({
     .min(1888, "Invalid release year")
     .max(new Date().getFullYear() + 5, "Invalid release year"),
   rating: z.number().min(0).max(10, "Rating must be between 0 and 10"),
-  posterUrl: z.string().url("Must be a valid image URL"),
+  posterUrl: z.string().min(1, "Must be a valid image path or URL"),
 });
 
 type AddFilmFormData = z.infer<typeof addFilmSchema>;
@@ -43,8 +43,7 @@ export function AddFilmModal({
       genre: "Sci-Fi",
       year: new Date().getFullYear(),
       rating: 8.0,
-      posterUrl:
-        "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&q=80",
+      posterUrl: "/movie-pic/Crofilm.jpg",
     },
   });
 

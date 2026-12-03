@@ -17,8 +17,7 @@ export const SAMPLE_MOVIES: MoviesState = {
       title: "Dune: Part Two",
       year: 2024,
       rating: 8.6,
-      image:
-        "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&q=80&w=400",
+      image: "/movie-pic/Crofilm.jpg",
       genre: "Sci-Fi",
     },
     {
@@ -26,8 +25,7 @@ export const SAMPLE_MOVIES: MoviesState = {
       title: "Oppenheimer",
       year: 2023,
       rating: 8.9,
-      image:
-        "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&q=80&w=400",
+      image: "/movie-pic/The_Night_Curse_of_Reatrei.jpeg",
       genre: "Biography",
     },
   ],
@@ -37,8 +35,7 @@ export const SAMPLE_MOVIES: MoviesState = {
       title: "Blade Runner 2049",
       year: 2017,
       rating: 8.0,
-      image:
-        "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&q=80&w=400",
+      image: "/movie-pic/MV5BNjk3YzQzOTktM2FmYy00ODA3LTg3YzktNDkzYjY0NzdhNzdlXkEyXkFqcGc@._V1_.jpg",
       genre: "Sci-Fi",
     },
     {
@@ -46,8 +43,7 @@ export const SAMPLE_MOVIES: MoviesState = {
       title: "Interstellar",
       year: 2014,
       rating: 8.7,
-      image:
-        "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=400",
+      image: "/movie-pic/photo_2024-05-21 18_01_22.avif",
       genre: "Sci-Fi",
     },
   ],
@@ -58,8 +54,7 @@ export const SAMPLE_MOVIES: MoviesState = {
       year: 2023,
       rating: 7.9,
       watchedDate: "2 days ago",
-      image:
-        "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&q=80&w=400",
+      image: "/movie-pic/images.jpg",
       genre: "Comedy/Drama",
     },
     {
@@ -68,8 +63,7 @@ export const SAMPLE_MOVIES: MoviesState = {
       year: 2023,
       rating: 7.6,
       watchedDate: "1 week ago",
-      image:
-        "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&q=80&w=400",
+      image: "/movie-pic/images (1).jpg",
       genre: "Drama",
     },
   ],

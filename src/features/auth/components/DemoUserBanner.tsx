@@ -2,6 +2,7 @@
 
 import React from "react";
 import type { DemoAccount } from "../hooks/useLogin";
+import { useTranslations } from "@/i18n/navigation";
 
 interface DemoUserBannerProps {
   onDemoClick: () => void;
@@ -16,11 +17,13 @@ export function DemoUserBanner({
   accounts,
   disabled,
 }: DemoUserBannerProps) {
+  const t = useTranslations("auth");
+
   return (
     <div className="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-[#171b2a]">
       <div className="flex items-center justify-between gap-2 mb-3">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
-          Demo accounts
+          {t("demoAccounts")}
         </p>
         <button
           type="button"
@@ -28,7 +31,7 @@ export function DemoUserBanner({
           disabled={disabled}
           className="text-xs font-semibold text-amber-600 hover:text-amber-700 dark:text-[#facc15] dark:hover:text-amber-300 transition-colors disabled:opacity-50"
         >
-          Quick login
+          {t("quickLogin")}
         </button>
       </div>
 
