@@ -22,10 +22,8 @@ const MOCK_MOVIE_DETAIL: MovieDetail = {
   director: "Jane Doe",
   synopsis:
     "When a decaying star threatens to collapse an entire solar system, Commander Carter leads humanity's most daring mission across the fabric of spacetime, confronting both the infinite expanse and the limits of human will.",
-  posterUrl:
-    "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600&auto=format&fit=crop&q=80",
-  backdropUrl:
-    "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?w=1200&auto=format&fit=crop&q=80",
+  posterUrl: "/movie-pic/Crofilm.jpg",
+  backdropUrl: "/movie-pic/Bormey.2e16d0ba.fill-960x540.jpg",
   ratingBreakdown: [
     { stars: 5, count: 210 },
     { stars: 4, count: 70 },
@@ -118,48 +116,42 @@ const MOCK_MOVIE_DETAIL: MovieDetail = {
       title: "Kobe's Collapse",
       year: 2024,
       rating: 7.2,
-      posterUrl:
-        "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=400",
+      posterUrl: "/movie-pic/The_Night_Curse_of_Reatrei.jpeg",
     },
     {
       id: "s2",
       title: "The Wandering Moon",
       year: 2023,
       rating: 8.1,
-      posterUrl:
-        "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?w=400",
+      posterUrl: "/movie-pic/MV5BNjk3YzQzOTktM2FmYy00ODA3LTg3YzktNDkzYjY0NzdhNzdlXkEyXkFqcGc@._V1_.jpg",
     },
     {
       id: "s3",
       title: "Dark Horizon",
       year: 2021,
       rating: 7.8,
-      posterUrl:
-        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400",
+      posterUrl: "/movie-pic/photo_2024-05-21 18_01_22.avif",
     },
     {
       id: "s4",
       title: "Shadows in Panthera",
       year: 2022,
       rating: 8.3,
-      posterUrl:
-        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400",
+      posterUrl: "/movie-pic/images.jpg",
     },
     {
       id: "s5",
       title: "Midnight Resonance",
       year: 2024,
       rating: 7.6,
-      posterUrl:
-        "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400",
+      posterUrl: "/movie-pic/images (1).jpg",
     },
     {
       id: "s6",
       title: "The Last Orbit",
       year: 2020,
       rating: 6.9,
-      posterUrl:
-        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400",
+      posterUrl: "/movie-pic/images (2).jpg",
     },
   ],
 };

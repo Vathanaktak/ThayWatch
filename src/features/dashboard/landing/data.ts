@@ -17,9 +17,9 @@ export const STUDY_GROUP_DATA: ShowDetails = {
   synopsis:
     "Yoon Ga-min wants nothing more than to focus on his studies and get into college, but his grades are rock-bottom while his combat ability is world-class. In a notorious vocational high school ruled by violent gangs, Ga-min forms an unlikely study group and fights to protect their future.",
   heroImage:
-    "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=80",
+    "/movie-pic/Bormey.2e16d0ba.fill-960x540.jpg",
   backdropImage:
-    "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1600&q=80",
+    "/movie-pic/Bormey.2e16d0ba.fill-960x540.jpg",
   actors: [
     {
       id: "a-1",
@@ -67,8 +67,7 @@ export const STUDY_GROUP_DATA: ShowDetails = {
       rating: 8.8,
       genre: "Thriller / Survival",
       synopsis: "Gi-hun returns to the deadly contest with an undercover mission to dismantle the organizers.",
-      posterUrl:
-        "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80",
+      posterUrl: "/movie-pic/Crofilm.jpg",
       badgeIcon: "geometric",
     },
     {
@@ -79,8 +78,7 @@ export const STUDY_GROUP_DATA: ShowDetails = {
       rating: 9.4,
       genre: "Action / School",
       synopsis: "The fiercest high school study club ever assembled, protecting their grades with fists.",
-      posterUrl:
-        "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
+      posterUrl: "/movie-pic/The_Night_Curse_of_Reatrei.jpeg",
       badgeIcon: "crown",
     },
     {
@@ -91,8 +89,7 @@ export const STUDY_GROUP_DATA: ShowDetails = {
       rating: 9.1,
       genre: "Action / Sci-Fi",
       synopsis: "Superpowered teenagers and their retired secret agent parents face shadowy government hunters.",
-      posterUrl:
-        "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80",
+      posterUrl: "/movie-pic/MV5BNjk3YzQzOTktM2FmYy00ODA3LTg3YzktNDkzYjY0NzdhNzdlXkEyXkFqcGc@._V1_.jpg",
     },
     {
       id: "f-4",
@@ -102,8 +99,7 @@ export const STUDY_GROUP_DATA: ShowDetails = {
       rating: 8.7,
       genre: "Horror / Action",
       synopsis: "Trapped high school students navigate a terrifying outbreak that threatens their entire world.",
-      posterUrl:
-        "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=600&q=80",
+      posterUrl: "/movie-pic/photo_2024-05-21 18_01_22.avif",
     },
   ],
   episodeList: [
@@ -112,8 +108,7 @@ export const STUDY_GROUP_DATA: ShowDetails = {
       episodeNumber: 1,
       title: "The Transfer Student with Glasses",
       duration: "52m",
-      thumbnailUrl:
-        "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
+      thumbnailUrl: "/movie-pic/images.jpg",
       overview:
         "Yoon Ga-min transfers into Yusung Tech High with a dream of passing the national university entrance exam, but gets challenged on day one.",
     },
@@ -122,8 +117,7 @@ export const STUDY_GROUP_DATA: ShowDetails = {
       episodeNumber: 2,
       title: "Forming the Study Circle",
       duration: "48m",
-      thumbnailUrl:
-        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+      thumbnailUrl: "/movie-pic/images (1).jpg",
       overview:
         "Ga-min seeks out Lee Ji-woo to be the group's lead tutor. The school's 2nd-year gang tries to shake down their study room.",
     },
@@ -132,8 +126,7 @@ export const STUDY_GROUP_DATA: ShowDetails = {
       episodeNumber: 3,
       title: "Forbidden Knuckle Technique",
       duration: "50m",
-      thumbnailUrl:
-        "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80",
+      thumbnailUrl: "/movie-pic/images (2).jpg",
       overview:
         "When textbooks are destroyed, Ga-min takes off his glasses. The martial arts power he kept sealed shocks the entire campus.",
     },
@@ -142,8 +135,7 @@ export const STUDY_GROUP_DATA: ShowDetails = {
       episodeNumber: 4,
       title: "Midterm Exam & Blood Alliance",
       duration: "55m",
-      thumbnailUrl:
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+      thumbnailUrl: "/movie-pic/images (3).jpg",
       overview:
         "Pi Han-wool makes his move against the Study Group. The members must pass both their math exams and survive an all-out turf war.",
     },

@@ -1,23 +1,20 @@
 "use client";
 
+import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { Film } from "../types";
+import { useTranslations } from "@/i18n/navigation";
 
-const addFilmSchema = z.object({
-  title: z.string().min(1, "Film title is required"),
-  year: z
-    .number()
-    .min(1888, "Invalid release year")
-    .max(new Date().getFullYear() + 5),
-  rating: z.number().min(0).max(10, "Rating must be between 0 and 10"),
-  posterUrl: z.string().url("Must be a valid image URL"),
-});
-
-type AddFilmFormData = z.infer<typeof addFilmSchema>;
+interface AddFilmFormData {
+  title: string;
+  year: number;
+  rating: number;
+  posterUrl: string;
+}
 
 interface AddFilmModalProps {
   isOpen: boolean;
@@ -30,6 +27,25 @@ export function AddFilmModal({
   onClose,
   onAddFilm,
 }: AddFilmModalProps) {
+  const t = useTranslations("genres");
+
+  const addFilmSchema = useMemo(
+    () =>
+      z.object({
+        title: z.string().min(1, t("movieTitleRequiredError")),
+        year: z
+          .number()
+          .min(1888, t("yearInvalidError"))
+          .max(new Date().getFullYear() + 5, t("yearInvalidError")),
+        rating: z
+          .number()
+          .min(0, t("ratingRangeError"))
+          .max(10, t("ratingRangeError")),
+        posterUrl: z.string().min(1, t("posterUrlError")),
+      }),
+    [t],
+  );
+
   const {
     register,
     handleSubmit,
@@ -41,8 +57,7 @@ export function AddFilmModal({
       title: "",
       year: new Date().getFullYear(),
       rating: 8.0,
-      posterUrl:
-        "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&q=80",
+      posterUrl: "/movie-pic/Crofilm.jpg",
     },
   });
 
@@ -68,7 +83,7 @@ export function AddFilmModal({
         >
           <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-4">
             <h3 className="text-md font-serif font-bold text-slate-900 dark:text-slate-100">
-              Add Film to Category
+              {t("addFilmModalTitle")}
             </h3>
             <button
               onClick={onClose}
@@ -81,12 +96,12 @@ export function AddFilmModal({
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div>
               <label className="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400 mb-1">
-                Movie Title
+                {t("movieTitleLabel")}
               </label>
               <input
                 {...register("title")}
                 type="text"
-                placeholder="e.g. Inception"
+                placeholder={t("movieTitlePlaceholder")}
                 className="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-amber-500"
               />
               {errors.title && (
@@ -99,7 +114,7 @@ export function AddFilmModal({
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400 mb-1">
-                  Year
+                  {t("yearLabel")}
                 </label>
                 <input
                   {...register("year", { valueAsNumber: true })}
@@ -115,7 +130,7 @@ export function AddFilmModal({
 
               <div>
                 <label className="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400 mb-1">
-                  Rating (0-10)
+                  {t("ratingLabel")}
                 </label>
                 <input
                   {...register("rating", { valueAsNumber: true })}
@@ -133,7 +148,7 @@ export function AddFilmModal({
 
             <div>
               <label className="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400 mb-1">
-                Poster Image URL
+                {t("posterUrlLabel")}
               </label>
               <input
                 {...register("posterUrl")}
@@ -153,13 +168,13 @@ export function AddFilmModal({
                 onClick={onClose}
                 className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
               >
-                Cancel
+                {t("cancel")}
               </button>
               <button
                 type="submit"
                 className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition-colors"
               >
-                Add Movie
+                {t("addMovieBtn")}
               </button>
             </div>
           </form>

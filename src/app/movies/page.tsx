@@ -9,23 +9,40 @@ import { INITIAL_MOVIES } from "@/features/movies/data";
 import { Movie } from "@/features/movies/types";
 import MovieDetailPage from "@/features/movies/components/movieDetail/components/MovieDetailPage";
 import { MovieDetail } from "@/features/movies/components/movieDetail/types";
+import { useTranslations } from "@/i18n/navigation";
 
 export default function ThayWatchApp() {
+  const t = useTranslations("movies");
   const [isDark, setIsDark] = useState(true);
-  const [favorites, setFavorites] = useState<string[]>(() => {
-    if (typeof window === "undefined") return [];
-
-    try {
-      const raw = localStorage.getItem("ThayWatch_watchlist");
-      if (!raw) return [];
-
-      const list = JSON.parse(raw);
-      return list.map((m: { id: string }) => m.id);
-    } catch {
-      return [];
-    }
-  });
+  const [favorites, setFavorites] = useState<string[]>([]);
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
+
+  useEffect(() => {
+    const syncFavorites = () => {
+      try {
+        const raw = localStorage.getItem("ThayWatch_watchlist");
+        if (!raw) {
+          setFavorites([]);
+          return;
+        }
+        const list = JSON.parse(raw);
+        setFavorites(
+          Array.isArray(list) ? list.map((m: { id: string }) => m.id) : [],
+        );
+      } catch {
+        setFavorites([]);
+      }
+    };
+
+    syncFavorites();
+    window.addEventListener("storage", syncFavorites);
+    window.addEventListener("ThayWatch-session-changed", syncFavorites);
+
+    return () => {
+      window.removeEventListener("storage", syncFavorites);
+      window.removeEventListener("ThayWatch-session-changed", syncFavorites);
+    };
+  }, []);
 
   useEffect(() => {
     const syncTheme = () =>
@@ -153,16 +170,15 @@ export default function ThayWatchApp() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-slate-800/40 gap-4">
           <div>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight flex items-center gap-3">
-              <span>Movies</span>
+              <span>{t("title")}</span>
               <span className="text-xs sm:text-sm font-medium px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                {filteredMovies.length} films found
+                {t("filmsFound", { count: filteredMovies.length })}
               </span>
             </h1>
             <p
               className={`mt-1 text-sm ${isDark ? "text-slate-400" : "text-slate-600"}`}
             >
-              Discover, filter, and review top cinematic blockbusters and
-              independent masterpieces.
+              {t("subtitle")}
             </p>
           </div>
 
@@ -170,7 +186,7 @@ export default function ThayWatchApp() {
             <div
               className={`px-3 py-1.5 rounded-lg border ${isDark ? "bg-slate-900/60 border-slate-800 text-slate-300" : "bg-white border-slate-200 text-slate-700"}`}
             >
-              <span className="text-slate-500">Bookmarks:</span>{" "}
+              <span className="text-slate-500">{t("bookmarks")}</span>{" "}
               <span className="font-bold text-amber-400">
                 {favorites.length}
               </span>
@@ -178,7 +194,7 @@ export default function ThayWatchApp() {
             <div
               className={`px-3 py-1.5 rounded-lg border ${isDark ? "bg-slate-900/60 border-slate-800 text-slate-300" : "bg-white border-slate-200 text-slate-700"}`}
             >
-              <span className="text-slate-500">Total Database:</span>{" "}
+              <span className="text-slate-500">{t("totalDatabase")}</span>{" "}
               <span className="font-bold text-amber-400">
                 {moviesList.length}
               </span>

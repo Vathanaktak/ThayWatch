@@ -13,22 +13,16 @@ import {
 import { SearchModal } from "./SearchModal";
 import { MobileSidebar } from "./MobileSidebar";
 import { executeThemeTransition } from "../utils/themeTransition";
+import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
+import { useTranslations } from "@/i18n/navigation";
 
 export function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
+  const t = useTranslations("navbar");
   const [mounted, setMounted] = useState(false);
-  const [user, setUser] = useState<DemoAccount | null>(() => getStoredUser());
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-
-    const savedTheme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)",
-    ).matches;
-
-    return savedTheme ? savedTheme === "dark" : prefersDark;
-  });
+  const [user, setUser] = useState<DemoAccount | null>(null);
+  const [isDark, setIsDark] = useState<boolean>(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -44,11 +38,20 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    const frameId = window.requestAnimationFrame(() => {
+      setMounted(true);
+      setUser(getStoredUser());
+
+      const savedTheme = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)",
+      ).matches;
+      const initialDark = savedTheme ? savedTheme === "dark" : prefersDark;
+      setIsDark(initialDark);
+      document.documentElement.classList.toggle("dark", initialDark);
+    });
+
     const syncUser = () => setUser(getStoredUser());
-    const frameId = window.requestAnimationFrame(() => setMounted(true));
-
-    document.documentElement.classList.toggle("dark", isDark);
-
     window.addEventListener("storage", syncUser);
     window.addEventListener("ThayWatch-session-changed", syncUser);
 
@@ -57,7 +60,7 @@ export function Navbar() {
       window.removeEventListener("storage", syncUser);
       window.removeEventListener("ThayWatch-session-changed", syncUser);
     };
-  }, [isDark]);
+  }, []);
 
   const toggleTheme = (e: React.MouseEvent<HTMLButtonElement>) => {
     executeThemeTransition(e, () => {
@@ -69,11 +72,11 @@ export function Navbar() {
   };
 
   const navItems = [
-    { href: "/home", label: "Home" },
-    { href: "/movies", label: "Movies" },
-    { href: "/genres", label: "Genres" },
-    { href: "/actors", label: "Actors" },
-    { href: "/watchlist", label: "Watchlist" },
+    { href: "/home", label: t("home") },
+    { href: "/movies", label: t("movies") },
+    { href: "/genres", label: t("genres") },
+    { href: "/actors", label: t("actors") },
+    { href: "/watchlist", label: t("watchlist") },
   ];
 
   const isActiveLink = (href: string) => {
@@ -88,7 +91,8 @@ export function Navbar() {
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
   ) => {
-    if (!user) {
+    const activeUser = user ?? getStoredUser();
+    if (!activeUser) {
       e.preventDefault();
       router.push(`/login?redirect=${encodeURIComponent(href)}`);
     }
@@ -99,6 +103,8 @@ export function Navbar() {
     setUser(null);
     router.push("/");
   };
+
+  const currentUser = mounted ? user : null;
 
   return (
     <header className="sticky top-0 z-50 w-full backdrop-blur-md bg-white/80 dark:bg-[#0a0a0c]/80 border-b border-slate-200 dark:border-slate-800 transition-colors">
@@ -123,7 +129,7 @@ export function Navbar() {
         <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-400">
           {navItems.map(({ href, label }) => {
             const active = isActiveLink(href);
-            const destination = user
+            const destination = currentUser
               ? href
               : `/login?redirect=${encodeURIComponent(href)}`;
 
@@ -150,32 +156,35 @@ export function Navbar() {
             type="button"
             onClick={() => setIsSearchOpen(true)}
             className="p-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
-            title="Search (Ctrl+K)"
-            aria-label="Open search dialog"
+            title={t("searchTitle")}
+            aria-label={t("searchTitle")}
           >
             <Search className="w-4 h-4" />
           </button>
           <button
             type="button"
             onClick={() => {
-              if (!user) {
+              const activeUser = user ?? getStoredUser();
+              if (!activeUser) {
                 router.push("/login?redirect=/movies");
               } else {
                 router.push("/movies");
               }
             }}
             className="hidden sm:inline-flex p-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
-            title="Browse movies & filters"
-            aria-label="Filter movies"
+            title={t("filterMoviesTitle")}
+            aria-label={t("filterMoviesTitle")}
           >
             <SlidersHorizontal className="w-4 h-4" />
           </button>
 
+          <LanguageSwitcher variant="navbar" />
+
           <button
             onClick={toggleTheme}
             className="p-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
-            title="Toggle theme"
-            aria-label="Toggle theme"
+            title={t("toggleThemeTitle")}
+            aria-label={t("toggleThemeTitle")}
           >
             {mounted && isDark ? (
               <Sun className="w-4 h-4" />
@@ -184,30 +193,30 @@ export function Navbar() {
             )}
           </button>
 
-          {mounted && user ? (
+          {currentUser ? (
             <div className="hidden sm:flex items-center gap-1.5">
               <Link
                 href="/profiles"
                 className="flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-2 py-1.5 text-slate-700 shadow-sm transition-colors hover:border-amber-400 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200"
               >
                 <Image
-                  src={user.avatar}
-                  alt={user.name}
+                  src={currentUser.avatar}
+                  alt={currentUser.name}
                   width={28}
                   height={28}
                   className="h-7 w-7 rounded-full object-cover ring-2 ring-amber-400/80"
                   unoptimized
                 />
                 <span className="hidden md:inline text-xs font-semibold">
-                  {user.name.split(" ")[0]}
+                  {currentUser.name.split(" ")[0]}
                 </span>
               </Link>
               <button
                 type="button"
                 onClick={handleLogout}
                 className="p-1.5 text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
-                title="Sign Out"
-                aria-label="Sign Out"
+                title={t("signOut")}
+                aria-label={t("signOut")}
               >
                 <LogOut className="w-4 h-4" />
               </button>
@@ -217,7 +226,7 @@ export function Navbar() {
               href="/login"
               className="hidden sm:inline-flex px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors"
             >
-              Sign In
+              {t("signIn")}
             </Link>
           )}
 
@@ -225,15 +234,16 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => {
-              if (!user) {
+              const activeUser = user ?? getStoredUser();
+              if (!activeUser) {
                 router.push("/login");
               } else {
                 setIsMobileMenuOpen(true);
               }
             }}
             className="p-2 rounded-xl text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500/50"
-            aria-label={user ? "Open navigation menu" : "Sign in to access menu"}
-            title={user ? "Open menu" : "Sign in"}
+            aria-label={currentUser ? t("openMenu") : t("signInToMenu")}
+            title={currentUser ? t("openMenu") : t("signIn")}
           >
             <Menu className="w-5 h-5" />
           </button>
@@ -248,7 +258,7 @@ export function Navbar() {
       <MobileSidebar
         isOpen={isMobileMenuOpen}
         onClose={() => setIsMobileMenuOpen(false)}
-        user={user}
+        user={currentUser}
         mounted={mounted}
         isDark={isDark}
         toggleTheme={toggleTheme}

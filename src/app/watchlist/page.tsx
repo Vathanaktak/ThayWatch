@@ -10,8 +10,10 @@ import { MovieGrid } from "@/features/watchlist/components/MovieGrid";
 import { AddFilmModal } from "@/features/watchlist/components/AddFilmModal";
 import { useWatchlist } from "@/features/watchlist/hooks/useWatchlist";
 import { Movie } from "@/features/watchlist/types";
+import { useTranslations } from "@/i18n/navigation";
 
 export default function WatchlistPage() {
+  const t = useTranslations("watchlist");
   const { watchlist, watchlistIds, toggleFavorite, addMovie } = useWatchlist();
 
   // Modal and Interactive States
@@ -83,7 +85,7 @@ export default function WatchlistPage() {
               {filteredWatchlist.length === 0 ? (
                 <div className="text-center py-16 bg-slate-100 dark:bg-slate-900/40 rounded-2xl border border-slate-200 dark:border-slate-800">
                   <p className="text-slate-500 dark:text-slate-400 text-sm">
-                    No movies match your current search or filter criteria.
+                    {t("noMatch")}
                   </p>
                   <button
                     onClick={() => {
@@ -93,7 +95,7 @@ export default function WatchlistPage() {
                     }}
                     className="mt-3 text-xs font-semibold text-amber-500 hover:text-amber-400 transition-colors"
                   >
-                    Reset Filters
+                    {t("resetFilters")}
                   </button>
                 </div>
               ) : (

@@ -12,8 +12,11 @@ import {
   Sun,
   Moon,
   LogOut,
+  Languages,
 } from "lucide-react";
 import { type DemoAccount } from "@/features/auth/hooks/useLogin";
+import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
+import { useTranslations } from "@/i18n/navigation";
 
 interface MobileSidebarProps {
   isOpen: boolean;
@@ -114,6 +117,8 @@ export function MobileSidebar({
 }: MobileSidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const tNav = useTranslations("navbar");
+  const t = useTranslations("sidebar");
   const prevPathnameRef = useRef(pathname);
 
   // Sync watchlist count safely
@@ -161,28 +166,28 @@ export function MobileSidebar({
   const navLinks = [
     {
       href: "/home",
-      label: "Home",
-      tagline: "Trending, spotlights & premiere highlights",
+      label: tNav("home"),
+      tagline: t("homeTagline"),
     },
     {
       href: "/movies",
-      label: "Movies",
-      tagline: "Catalog, filters & cinematic reviews",
+      label: tNav("movies"),
+      tagline: t("moviesTagline"),
     },
     {
       href: "/genres",
-      label: "Genres",
-      tagline: "Browse curated categories & collections",
+      label: tNav("genres"),
+      tagline: t("genresTagline"),
     },
     {
       href: "/actors",
-      label: "Actors",
-      tagline: "Star biographies & filmographies",
+      label: tNav("actors"),
+      tagline: t("actorsTagline"),
     },
     {
       href: "/watchlist",
-      label: "Watchlist",
-      tagline: "Your personal bookmarks & queue",
+      label: tNav("watchlist"),
+      tagline: t("watchlistTagline"),
       count: watchlistCount,
     },
   ];
@@ -226,7 +231,7 @@ export function MobileSidebar({
                     ThayWatch
                   </span>
                   <span className="text-[10px] text-amber-400 font-medium">
-                    Cinematic Hub
+                    {t("cinematicHub")}
                   </span>
                 </div>
               </Link>
@@ -236,8 +241,8 @@ export function MobileSidebar({
                 type="button"
                 onClick={onClose}
                 className="p-2.5 -mr-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-all focus:outline-none focus:ring-2 focus:ring-amber-400/50 group"
-                aria-label="Close navigation menu"
-                title="Close menu (ESC)"
+                aria-label={t("closeMenu")}
+                title={t("closeMenu")}
               >
                 <X className="w-6 h-6 stroke-[2] group-hover:rotate-90 transition-transform duration-200" />
               </button>
@@ -258,7 +263,7 @@ export function MobileSidebar({
               >
                 <Search className="w-4 h-4 text-amber-400 group-hover:scale-110 transition-transform shrink-0" />
                 <span className="flex-1 text-left text-xs sm:text-sm">
-                  Search movies, genres, actors, watchlist...
+                  {t("searchPlaceholder")}
                 </span>
                 <span className="px-2 py-0.5 rounded bg-white/10 text-[10px] font-mono text-slate-400 border border-white/10">
                   Ctrl+K
@@ -327,26 +332,34 @@ export function MobileSidebar({
             </nav>
           </div>
 
-          {/* Bottom Footer Section: Theme Switch & Account Controls */}
+          {/* Bottom Footer Section: Theme Switch, Language Switch & Account Controls */}
           <div className="w-full border-t border-white/10 bg-white/[0.02] shrink-0">
             <div className="max-w-4xl mx-auto px-6 sm:px-12 py-5 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-              {/* Theme Toggle Pill */}
-              <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
-                <div className="flex items-center gap-2">
-                  {mounted && isDark ? (
-                    <Moon className="w-4 h-4 text-amber-400" />
-                  ) : (
-                    <Sun className="w-4 h-4 text-amber-400" />
-                  )}
-                  <span>Appearance:</span>
+              {/* Theme & Language Controls */}
+              <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto justify-between sm:justify-start">
+                <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-1.5">
+                    {mounted && isDark ? (
+                      <Moon className="w-4 h-4 text-amber-400" />
+                    ) : (
+                      <Sun className="w-4 h-4 text-amber-400" />
+                    )}
+                    <span>{t("appearance")}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={toggleTheme}
+                    className="px-3 py-1.5 rounded-full font-medium bg-white/10 hover:bg-white/20 text-white transition-colors border border-white/10"
+                  >
+                    {mounted && isDark ? t("darkTheme") : t("lightTheme")}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  className="px-3 py-1.5 rounded-full font-medium bg-white/10 hover:bg-white/20 text-white transition-colors border border-white/10"
-                >
-                  {mounted && isDark ? "Dark Theme" : "Light Theme"}
-                </button>
+
+                <div className="flex items-center gap-2">
+                  <Languages className="w-4 h-4 text-amber-400" />
+                  <span>{t("language")}</span>
+                  <LanguageSwitcher variant="sidebar" />
+                </div>
               </div>
 
               {/* User Session Profile or Sign In */}
@@ -375,23 +388,23 @@ export function MobileSidebar({
                       onClose();
                     }}
                     className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 border border-white/10 transition-colors text-xs"
-                    title="Logout"
+                    title={t("logout")}
                   >
                     <LogOut className="w-3.5 h-3.5" />
-                    <span>Logout</span>
+                    <span>{t("logout")}</span>
                   </button>
                 </div>
               ) : (
                 <div className="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto">
                   <span className="hidden sm:inline text-slate-500">
-                    Welcome to ThayWatch
+                    {t("welcome")}
                   </span>
                   <Link
                     href="/login"
                     onClick={onClose}
                     className="px-5 py-1.5 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition-colors shadow-sm"
                   >
-                    Sign In
+                    {t("signIn")}
                   </Link>
                 </div>
               )}

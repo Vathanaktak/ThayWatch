@@ -3,6 +3,7 @@
 import { Clapperboard } from "lucide-react";
 import { Genre } from "../types";
 import { GenreCard } from "./GenreCard";
+import { useTranslations } from "@/i18n/navigation";
 
 interface GenreGridProps {
   genres: Genre[];
@@ -10,6 +11,8 @@ interface GenreGridProps {
 }
 
 export function GenreGrid({ genres, onSelectGenre }: GenreGridProps) {
+  const t = useTranslations("genres");
+
   if (genres.length === 0) {
     return (
       <div className="text-center py-20 px-4 border border-dashed rounded-3xl border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/30 flex flex-col items-center justify-center gap-3">
@@ -18,10 +21,10 @@ export function GenreGrid({ genres, onSelectGenre }: GenreGridProps) {
         </div>
         <div>
           <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
-            No genres found
+            {t("noGenresFound")}
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Try adjusting your search query or reset the filter.
+            {t("noGenresSubtitle")}
           </p>
         </div>
       </div>

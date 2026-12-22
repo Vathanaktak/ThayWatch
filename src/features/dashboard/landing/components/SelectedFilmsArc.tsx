@@ -15,6 +15,7 @@ import {
 import { GlowBadge } from "@/components/ui/GlowBadge";
 import { getStoredUser } from "@/features/auth/hooks/useLogin";
 import { FilmCarouselItem } from "../types";
+import { useTranslations } from "@/i18n/navigation";
 
 interface SelectedFilmsArcProps {
   films: FilmCarouselItem[];
@@ -34,6 +35,7 @@ export function SelectedFilmsArc({
   onPlayFilm,
 }: SelectedFilmsArcProps) {
   const router = useRouter();
+  const t = useTranslations("landing");
 
   if (!films || films.length === 0) return null;
 
@@ -67,11 +69,11 @@ export function SelectedFilmsArc({
           className="cursor-pointer px-6 py-2 shadow-md dark:shadow-[0_0_30px_rgba(255,0,85,0.6)] hover:scale-105 transition-transform"
         >
           <Flame className="w-3.5 h-3.5 text-rose-500 animate-pulse" />
-          <span className="text-xs tracking-wider">SELECTED SPOTLIGHT FILMS</span>
+          <span className="text-xs tracking-wider">{t("selectedSpotlight")}</span>
         </GlowBadge>
 
         <p className="text-xs text-slate-500 dark:text-slate-400">
-          Rotate through top trending action dramas and exclusive premieres
+          {t("spotlightSubtitle")}
         </p>
 
         <div className="flex justify-center pt-1">
@@ -125,7 +127,7 @@ export function SelectedFilmsArc({
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent p-3 flex flex-col justify-end text-left">
             <span className="text-[10px] text-amber-300 font-bold uppercase tracking-wider">
-              Previous
+              {t("previous")}
             </span>
             <p className="text-xs font-bold text-white tracking-wider uppercase truncate">
               {prevFilm.title}
@@ -239,7 +241,7 @@ export function SelectedFilmsArc({
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent p-3 flex flex-col justify-end text-left">
             <span className="text-[10px] text-amber-300 font-bold uppercase tracking-wider">
-              Up Next
+              {t("upNext")}
             </span>
             <p className="text-xs font-bold text-white tracking-wider uppercase truncate">
               {nextFilm.title}
@@ -249,7 +251,7 @@ export function SelectedFilmsArc({
 
         {/* Bottom Arc Banner Ring */}
         <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-[92%] max-w-xl py-2 px-4 rounded-t-[100px] border-t-2 border-rose-500/80 bg-gradient-to-b from-rose-500/15 via-rose-500/5 to-transparent text-[10px] sm:text-[11px] font-bold tracking-[0.22em] text-rose-700 dark:text-rose-200">
-          CURATED HIT SERIES & BLOCKBUSTERS • THAYWATCH ORIGINAL PICKS
+          {t("arcBanner")}
         </div>
       </div>
 

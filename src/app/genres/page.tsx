@@ -9,8 +9,11 @@ import { GenreGrid } from "@/features/genres/components/GenreGrid";
 import { GenreFilterBar } from "@/features/genres/components/GenreFilterBar";
 import { GenreDetailModal } from "@/features/genres/components/GenreDetailModal";
 import { AddGenreModal } from "@/features/genres/components/AddGenreModal";
+import { getTranslatedGenreTitle } from "@/features/genres/translateGenre";
+import { useTranslations } from "@/i18n/navigation";
 
 export default function GenresPage() {
+  const t = useTranslations("genres");
   const [genres, setGenres] = useState<Genre[]>(INITIAL_GENRES);
   const [selectedGenre, setSelectedGenre] = useState<Genre | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -21,12 +24,18 @@ export default function GenresPage() {
     "all",
   );
 
-  // Search and filter logic
+  // Search and filter logic (matches both English and localized Khmer names)
   const filteredGenres = useMemo(() => {
+    const query = searchQuery.toLowerCase();
     return genres.filter((genre) => {
-      const matchesSearch = genre.title
-        .toLowerCase()
-        .includes(searchQuery.toLowerCase());
+      const localizedTitle = getTranslatedGenreTitle(
+        genre.id,
+        genre.title,
+        t,
+      ).toLowerCase();
+      const matchesSearch =
+        genre.title.toLowerCase().includes(query) ||
+        localizedTitle.includes(query);
 
       if (!matchesSearch) return false;
 
@@ -37,7 +46,7 @@ export default function GenresPage() {
 
       return true;
     });
-  }, [genres, searchQuery, filterMode]);
+  }, [genres, searchQuery, filterMode, t]);
 
   // Add a new genre dynamically
   const handleAddGenre = (data: AddGenreFormData) => {

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Movie } from "@/features/home/type";
 import { AnimatePresence, motion } from "framer-motion";
+import { useTranslations } from "@/i18n/navigation";
 
 interface WatchModalProps {
   movie: Movie | null;
@@ -21,6 +22,7 @@ interface WatchModalProps {
 }
 
 export function WatchModal({ movie, isOpen, onClose }: WatchModalProps) {
+  const t = useTranslations("genres");
   const [isPlaying, setIsPlaying] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -224,14 +226,16 @@ export function WatchModal({ movie, isOpen, onClose }: WatchModalProps) {
                   <Bookmark
                     className={`w-4 h-4 ${isBookmarked ? "fill-current" : ""}`}
                   />
-                  <span>{isBookmarked ? "In Watchlist" : "Watchlist"}</span>
+                  <span>
+                    {isBookmarked ? t("inWatchlistBtn") : t("watchlistBtn")}
+                  </span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleShare}
                   className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors cursor-pointer"
-                  title="Share link"
+                  title={t("shareLink")}
                 >
                   {copied ? (
                     <Check className="w-4 h-4 text-emerald-400" />
@@ -244,8 +248,7 @@ export function WatchModal({ movie, isOpen, onClose }: WatchModalProps) {
 
             {/* Synopsis */}
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
-              {movie.synopsis ||
-                "A captivating cinematic journey uncovering deep secrets and high-stakes drama. Experience stunning visuals, immersive sound design, and an unforgettable story."}
+              {movie.synopsis || t("defaultSynopsis")}
             </p>
           </div>
         </motion.div>

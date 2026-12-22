@@ -5,8 +5,10 @@ import { motion } from "framer-motion";
 import { Input } from "./Input";
 import { Button } from "@/components/ui/Button";
 import { useRegister } from "../useRegister";
+import { useTranslations } from "@/i18n/navigation";
 
 export function RegisterForm() {
+  const t = useTranslations("auth");
   const { form, onSubmit, isSubmitting, serverError, isSuccess } =
     useRegister();
   const {
@@ -25,16 +27,16 @@ export function RegisterForm() {
           ✓
         </div>
         <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-          Account Created!
+          {t("accountCreated")}
         </h3>
         <p className="text-sm text-slate-600 dark:text-slate-400">
-          Welcome to ThayWatch. You can now sign in to your account.
+          {t("welcomeMessage")}
         </p>
         <Link
           href="/login"
           className="inline-block mt-2 text-sm text-amber-600 hover:text-amber-700 hover:underline font-bold dark:text-[#facc15] dark:hover:text-amber-300 transition-colors"
         >
-          Sign In
+          {t("signIn")}
         </Link>
       </motion.div>
     );
@@ -56,7 +58,7 @@ export function RegisterForm() {
       )}
 
       <Input
-        label="Username"
+        label={t("username")}
         type="text"
         placeholder="johndoe"
         error={errors.username}
@@ -64,7 +66,7 @@ export function RegisterForm() {
       />
 
       <Input
-        label="Email"
+        label={t("email")}
         type="email"
         placeholder="you@example.com"
         error={errors.email}
@@ -72,7 +74,7 @@ export function RegisterForm() {
       />
 
       <Input
-        label="Password"
+        label={t("password")}
         type="password"
         placeholder="••••••••"
         error={errors.password}
@@ -80,7 +82,7 @@ export function RegisterForm() {
       />
 
       <Input
-        label="Confirm Password"
+        label={t("confirmPassword")}
         type="password"
         placeholder="••••••••"
         error={errors.confirmPassword}
@@ -89,17 +91,17 @@ export function RegisterForm() {
 
       <div className="pt-2">
         <Button type="submit" isLoading={isSubmitting}>
-          Create Account
+          {t("createAccount")}
         </Button>
       </div>
 
       <p className="text-center text-xs text-slate-600 dark:text-slate-400 font-medium pt-3">
-        Already have an account?{" "}
+        {t("haveAccount")}{" "}
         <Link
           href="/login"
           className="text-amber-600 hover:text-amber-700 hover:underline font-bold dark:text-[#facc15] dark:hover:text-amber-300 transition-colors"
         >
-          Sign In
+          {t("signIn")}
         </Link>
       </p>
     </motion.form>

@@ -1,8 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { usePathname } from "next/navigation";
+import { useTranslations } from "@/i18n/navigation";
 
 export function BrandHeader() {
+  const pathname = usePathname();
+  const t = useTranslations("auth");
+  const isLogin = pathname === "/login";
+
   return (
     <div className="flex flex-col items-center justify-center space-y-2 mb-6 text-center">
       <motion.div
@@ -11,7 +17,7 @@ export function BrandHeader() {
         transition={{ duration: 0.3 }}
         className="w-10 h-10 rounded-2xl bg-[#facc15] flex items-center justify-center text-slate-950 font-bold text-lg shadow-lg shadow-amber-500/20"
       >
-        C
+        T
       </motion.div>
 
       <motion.h1
@@ -29,7 +35,7 @@ export function BrandHeader() {
         transition={{ delay: 0.15, duration: 0.3 }}
         className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium"
       >
-        Create your account
+        {isLogin ? t("signInSubtitle") : t("createAccountSubtitle")}
       </motion.p>
     </div>
   );
