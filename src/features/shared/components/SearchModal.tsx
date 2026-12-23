@@ -17,9 +17,15 @@ import {
   Sparkles,
 } from "lucide-react";
 import { INITIAL_MOVIES } from "@/features/movies/data";
+import { useMovieTitle } from "@/features/movies/translateMovie";
 import { INITIAL_GENRES } from "@/features/genres/data";
 import { MOCK_ACTORS } from "@/features/actors/service";
+import {
+  getTranslatedActorName,
+  getTranslatedNationality,
+} from "@/features/actors/translateActor";
 import { getStoredUser } from "@/features/auth/hooks/useLogin";
+import { useTranslations } from "@/i18n/navigation";
 
 export type SearchCategory =
   | "all"
@@ -33,6 +39,7 @@ export interface SearchResultItem {
   id: string;
   category: "pages" | "movies" | "genres" | "actors" | "watchlist";
   title: string;
+  rawTitle?: string;
   subtitle: string;
   href: string;
   icon?: React.ComponentType<{ className?: string }>;
@@ -50,6 +57,8 @@ interface SearchModalProps {
 
 export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const router = useRouter();
+  const translateMovieTitle = useMovieTitle();
+  const tActors = useTranslations("actors");
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<SearchCategory>("all");
@@ -181,7 +190,8 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
       INITIAL_MOVIES.map((movie) => ({
         id: `movie-${movie.id}`,
         category: "movies",
-        title: movie.title,
+        title: translateMovieTitle(movie.title),
+        rawTitle: movie.title,
         subtitle: `${movie.year} • ${movie.genre} • Dir. ${movie.director}`,
         href: "/movies",
         image: movie.posterUrl,
@@ -191,7 +201,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         badgeStyle:
           "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20",
       })),
-    [],
+    [translateMovieTitle],
   );
 
   // Genre items
@@ -217,15 +227,16 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
       MOCK_ACTORS.map((actor) => ({
         id: `actor-${actor.id}`,
         category: "actors",
-        title: actor.name,
-        subtitle: `${actor.nationality} • Known for "${actor.knownFor}"`,
+        title: getTranslatedActorName(actor.name, tActors),
+        rawTitle: `${actor.name} ${actor.knownFor}`,
+        subtitle: `${getTranslatedNationality(actor.nationality, tActors)} • ${tActors("knownForQuote", { title: translateMovieTitle(actor.knownFor) })}`,
         href: `/actors/${actor.id}`,
         image: actor.avatarUrl,
         badge: "Actor",
         badgeStyle:
           "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20",
       })),
-    [],
+    [tActors, translateMovieTitle],
   );
 
   // Watchlist items
@@ -234,7 +245,8 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
       savedWatchlist.map((m) => ({
         id: `watchlist-${m.id}`,
         category: "watchlist",
-        title: m.title,
+        title: translateMovieTitle(m.title),
+        rawTitle: m.title,
         subtitle: `Watchlist item • ${m.year || 2024} • ${m.genre || "Film"}`,
         href: "/watchlist",
         image: m.posterUrl,
@@ -242,7 +254,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         badgeStyle:
           "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20",
       })),
-    [savedWatchlist],
+    [savedWatchlist, translateMovieTitle],
   );
 
   // Filtered Results
@@ -267,10 +279,13 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
       if (!q) return true;
 
       const titleMatch = item.title.toLowerCase().includes(q);
+      const rawTitleMatch = item.rawTitle
+        ? item.rawTitle.toLowerCase().includes(q)
+        : false;
       const subtitleMatch = item.subtitle.toLowerCase().includes(q);
       const categoryMatch = item.category.toLowerCase().includes(q);
 
-      return titleMatch || subtitleMatch || categoryMatch;
+      return titleMatch || rawTitleMatch || subtitleMatch || categoryMatch;
     });
   }, [
     query,
@@ -336,9 +351,9 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
     "Genres",
     "Actors",
     "Watchlist",
-    "Sci-Fi",
-    "Action",
-    "Nolan",
+    "Horror",
+    "Reatrei",
+    "Tum Teav",
   ];
 
   if (!isOpen) return null;

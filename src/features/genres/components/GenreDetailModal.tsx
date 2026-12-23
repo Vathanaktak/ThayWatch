@@ -8,6 +8,7 @@ import { getTranslatedGenreTitle } from "../translateGenre";
 import { AddFilmModal } from "./AddFilmModal";
 import { WatchModal } from "@/features/home/components/WatchModal";
 import { Movie } from "@/features/home/type";
+import { useMovieTitle } from "@/features/movies/translateMovie";
 import { useTranslations } from "@/i18n/navigation";
 
 interface GenreDetailModalProps {
@@ -22,6 +23,7 @@ export function GenreDetailModal({
   onAddFilmToGenre,
 }: GenreDetailModalProps) {
   const t = useTranslations("genres");
+  const translateMovieTitle = useMovieTitle();
   const [isAddFilmOpen, setIsAddFilmOpen] = useState(false);
   const [watchingMovie, setWatchingMovie] = useState<Movie | null>(null);
 
@@ -113,7 +115,7 @@ export function GenreDetailModal({
                       <div className="relative aspect-[2/3] w-full rounded-xl overflow-hidden bg-slate-800 shadow-md">
                         <img
                           src={film.posterUrl}
-                          alt={film.title}
+                          alt={translateMovieTitle(film.title)}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
 
@@ -148,7 +150,7 @@ export function GenreDetailModal({
                       <div className="mt-3 px-1 flex items-start justify-between gap-2">
                         <div className="min-w-0 flex-1">
                           <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate group-hover:text-amber-500 dark:group-hover:text-amber-400 transition-colors">
-                            {film.title}
+                            {translateMovieTitle(film.title)}
                           </h4>
                           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                             {film.year} • {displayTitle}

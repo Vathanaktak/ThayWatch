@@ -40,7 +40,7 @@ export function AddFilmModal({
     resolver: zodResolver(addFilmSchema),
     defaultValues: {
       title: "",
-      genre: "Sci-Fi",
+      genre: "Horror",
       year: new Date().getFullYear(),
       rating: 8.0,
       posterUrl: "/movie-pic/Crofilm.jpg",
@@ -87,7 +87,7 @@ export function AddFilmModal({
               <input
                 {...register("title")}
                 type="text"
-                placeholder="e.g. Inception"
+                placeholder="e.g. The Crocodile"
                 className="w-full rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-amber-500"
               />
               {errors.title && (
@@ -104,7 +104,7 @@ export function AddFilmModal({
               <input
                 {...register("genre")}
                 type="text"
-                placeholder="e.g. Sci-Fi"
+                placeholder="e.g. Horror"
                 className="w-full rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-amber-500"
               />
               {errors.genre && (

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Movie } from "@/features/home/type";
 import { MovieCard } from "./MovieCard";
@@ -16,26 +17,25 @@ export function TrendingSection({ movies }: TrendingSectionProps) {
 
   const handleScroll = (direction: "left" | "right") => {
     if (scrollRef.current) {
-      const offset = direction === "left" ? -450 : 450;
+      const offset = direction === "left" ? -420 : 420;
       scrollRef.current.scrollBy({ left: offset, behavior: "smooth" });
     }
   };
 
   return (
     <section className="space-y-4">
-      {/* Section Header */}
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="w-1 h-5 bg-amber-500 rounded-full" />
-          <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-wide">
-            {t("trendingNow")}
-          </h2>
-        </div>
+        <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+          {t("trendingNow")}
+        </h2>
 
-        <div className="flex items-center gap-4">
-          <button className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+        <div className="flex items-center gap-3">
+          <Link
+            href="/movies"
+            className="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:text-amber-500 transition-colors"
+          >
             {t("viewAll")}
-          </button>
+          </Link>
           <div className="flex items-center gap-1">
             <button
               type="button"
@@ -57,10 +57,9 @@ export function TrendingSection({ movies }: TrendingSectionProps) {
         </div>
       </div>
 
-      {/* Horizontal Carousel */}
       <div
         ref={scrollRef}
-        className="flex items-center gap-4 overflow-x-auto pb-4 scroll-smooth scrollbar-none"
+        className="flex items-center gap-4 overflow-x-auto pb-2 scroll-smooth scrollbar-none"
       >
         {movies.map((movie) => (
           <MovieCard

@@ -133,8 +133,8 @@ export default function GenresPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#07090e] dark:text-slate-100 p-6 sm:p-10 lg:p-12 font-sans selection:bg-amber-500/30 selection:text-amber-300 transition-colors duration-200">
-      <div className="max-w-7xl mx-auto space-y-8">
+    <main className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#0a0a0c] dark:text-slate-100 font-sans transition-colors">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         {/* Header with Title and Add Genre Trigger */}
         <GenreHeader onOpenAddModal={() => setIsAddModalOpen(true)} />
 

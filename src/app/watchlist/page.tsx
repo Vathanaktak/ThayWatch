@@ -10,10 +10,12 @@ import { MovieGrid } from "@/features/watchlist/components/MovieGrid";
 import { AddFilmModal } from "@/features/watchlist/components/AddFilmModal";
 import { useWatchlist } from "@/features/watchlist/hooks/useWatchlist";
 import { Movie } from "@/features/watchlist/types";
+import { useMovieTitle } from "@/features/movies/translateMovie";
 import { useTranslations } from "@/i18n/navigation";
 
 export default function WatchlistPage() {
   const t = useTranslations("watchlist");
+  const translateTitle = useMovieTitle();
   const { watchlist, watchlistIds, toggleFavorite, addMovie } = useWatchlist();
 
   // Modal and Interactive States
@@ -38,10 +40,12 @@ export default function WatchlistPage() {
 
   // Filter Watchlist movies based on active criteria
   const filteredWatchlist = useMemo(() => {
+    const q = searchQuery.toLowerCase();
     return watchlist.filter((movie) => {
       const matchesSearch =
-        movie.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        movie.director?.toLowerCase().includes(searchQuery.toLowerCase());
+        movie.title.toLowerCase().includes(q) ||
+        translateTitle(movie.title).toLowerCase().includes(q) ||
+        movie.director?.toLowerCase().includes(q);
 
       const matchesGenre =
         selectedGenre === "All Genres" || movie.genre === selectedGenre;
@@ -51,10 +55,10 @@ export default function WatchlistPage() {
 
       return matchesSearch && matchesGenre && matchesYear;
     });
-  }, [watchlist, searchQuery, selectedGenre, selectedYear]);
+  }, [watchlist, searchQuery, selectedGenre, selectedYear, translateTitle]);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#07080c] text-slate-900 dark:text-slate-100 flex flex-col justify-between transition-colors">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0a0a0c] text-slate-900 dark:text-slate-100 flex flex-col justify-between transition-colors">
       <div>
         {/* Navigation Bar */}
         {/* <Navbar onOpenAddModal={() => setIsAddModalOpen(true)} /> */}
@@ -66,7 +70,7 @@ export default function WatchlistPage() {
 
           {/* Conditional Display: Empty State vs Filtered Grid */}
           {watchlist.length === 0 ? (
-            <EmptyWatchlist onBrowseMovies={() => setIsAddModalOpen(true)} />
+            <EmptyWatchlist />
           ) : (
             <div className="space-y-6">
               {/* Search and Filters */}

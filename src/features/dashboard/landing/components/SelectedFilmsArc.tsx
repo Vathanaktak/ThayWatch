@@ -1,49 +1,31 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  Play,
-  Crown,
-  Flame,
-  Star,
-} from "lucide-react";
-import { GlowBadge } from "@/components/ui/GlowBadge";
+import { Play, Star, ArrowRight } from "lucide-react";
 import { getStoredUser } from "@/features/auth/hooks/useLogin";
 import { FilmCarouselItem } from "../types";
 import { useTranslations } from "@/i18n/navigation";
+import { useMovieTitle } from "@/features/movies/translateMovie";
 
 interface SelectedFilmsArcProps {
   films: FilmCarouselItem[];
-  activeIndex: number;
-  onPrev: () => void;
-  onNext: () => void;
+  activeIndex?: number;
+  onPrev?: () => void;
+  onNext?: () => void;
   onSelectFilm?: (index: number) => void;
   onPlayFilm?: (film: FilmCarouselItem) => void;
 }
 
 export function SelectedFilmsArc({
   films,
-  activeIndex,
-  onPrev,
-  onNext,
-  onSelectFilm,
   onPlayFilm,
 }: SelectedFilmsArcProps) {
   const router = useRouter();
   const t = useTranslations("landing");
-
-  if (!films || films.length === 0) return null;
-
-  const currentFilm = films[activeIndex] || films[0];
-  const prevIndex = (activeIndex - 1 + films.length) % films.length;
-  const nextIndex = (activeIndex + 1) % films.length;
-  const prevFilm = films[prevIndex];
-  const nextFilm = films[nextIndex];
+  const tHome = useTranslations("home");
+  const translateTitle = useMovieTitle();
 
   const handlePlayFilm = (film: FilmCarouselItem) => {
     const user = getStoredUser();
@@ -55,225 +37,79 @@ export function SelectedFilmsArc({
   };
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className="relative w-full pt-8 pb-14 overflow-hidden flex flex-col items-center text-center"
-    >
-      {/* "SELECTED FILMS" header pill with chevron */}
-      <div className="relative z-20 mb-8 space-y-2">
-        <GlowBadge
-          variant="primary"
-          className="cursor-pointer px-6 py-2 shadow-md dark:shadow-[0_0_30px_rgba(255,0,85,0.6)] hover:scale-105 transition-transform"
-        >
-          <Flame className="w-3.5 h-3.5 text-rose-500 animate-pulse" />
-          <span className="text-xs tracking-wider">{t("selectedSpotlight")}</span>
-        </GlowBadge>
-
-        <p className="text-xs text-slate-500 dark:text-slate-400">
-          {t("spotlightSubtitle")}
-        </p>
-
-        <div className="flex justify-center pt-1">
-          <ChevronDown className="w-4 h-4 text-rose-500 animate-bounce" />
+    <section className="space-y-4">
+      {/* Section Header */}
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+            {t("selectedSpotlight")}
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            {t("spotlightSubtitle")}
+          </p>
         </div>
+
+        <Link
+          href="/movies"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 dark:text-amber-400 hover:text-amber-500 transition-colors shrink-0"
+        >
+          <span>{tHome("viewAll")}</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
       </div>
 
-      {/* Outer Curved Red/Orange Arc Container */}
-      <div className="relative w-full max-w-4xl mx-auto flex items-center justify-center min-h-[420px] px-2">
-        {/* Ambient atmospheric backdrop */}
-        <div className="absolute inset-0 bg-radial from-rose-500/15 via-transparent to-transparent pointer-events-none blur-3xl opacity-70" />
+      {/* Film Cards Grid */}
+      {!films || films.length === 0 ? (
+        <div className="py-12 px-4 text-center rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+          No matching films found. Try clearing your filter.
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {films.map((film) => {
+            const displayTitle = translateTitle(film.title);
+            return (
+              <div
+                key={film.id}
+                onClick={() => handlePlayFilm(film)}
+                className="group rounded-2xl overflow-hidden bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 transition-all cursor-pointer flex flex-col"
+              >
+                <div className="relative aspect-[2/3] w-full overflow-hidden bg-slate-900">
+                  <Image
+                    src={film.posterUrl}
+                    alt={displayTitle}
+                    fill
+                    sizes="(max-width: 640px) 50vw, 25vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
 
-        {/* Floating circular badge (Left - Trending Rank) */}
-        <motion.div
-          animate={{ y: [0, -8, 0] }}
-          transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-          className="absolute left-4 sm:left-12 top-8 z-20 w-12 h-12 rounded-full bg-gradient-to-tr from-amber-500 to-rose-600 p-0.5 shadow-lg shadow-amber-500/20 hover:scale-110 transition-transform cursor-pointer"
-          title="Trending Rank #1"
-        >
-          <div className="w-full h-full rounded-full bg-white dark:bg-[#160910] flex items-center justify-center text-amber-500 dark:text-amber-400">
-            <span className="text-xs font-black italic">#1</span>
-          </div>
-        </motion.div>
-
-        {/* Floating circular badge (Right - Crown Award) */}
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 4.5, ease: "easeInOut" }}
-          className="absolute right-4 sm:right-12 top-8 z-20 w-12 h-12 rounded-full bg-gradient-to-tr from-rose-500 to-amber-500 p-0.5 shadow-lg shadow-rose-500/20 hover:scale-110 transition-transform cursor-pointer"
-          title="Top Rated Award"
-        >
-          <div className="w-full h-full rounded-full bg-white dark:bg-[#160910] flex items-center justify-center text-amber-500 dark:text-amber-400">
-            <Crown className="w-5 h-5 fill-current" />
-          </div>
-        </motion.div>
-
-        {/* Left Side Tilted Film (Clickable to jump previous) */}
-        <motion.div
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          onClick={onPrev}
-          title={`Switch to ${prevFilm.title}`}
-          className="hidden sm:block absolute left-4 sm:left-8 bottom-8 -rotate-12 hover:-rotate-6 opacity-60 hover:opacity-100 transition-all duration-300 z-10 w-36 sm:w-44 aspect-[3/4] rounded-2xl overflow-hidden border border-slate-300 dark:border-rose-500/40 bg-slate-900 shadow-xl hover:shadow-2xl cursor-pointer group"
-        >
-          <Image
-            src={prevFilm.posterUrl}
-            alt={prevFilm.title}
-            fill
-            sizes="180px"
-            className="object-cover group-hover:scale-105 transition-transform duration-500"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent p-3 flex flex-col justify-end text-left">
-            <span className="text-[10px] text-amber-300 font-bold uppercase tracking-wider">
-              {t("previous")}
-            </span>
-            <p className="text-xs font-bold text-white tracking-wider uppercase truncate">
-              {prevFilm.title}
-            </p>
-          </div>
-        </motion.div>
-
-        {/* Center Main Featured Film Card with Play overlay */}
-        <div className="relative z-20 w-60 sm:w-72 aspect-[3/4] rounded-3xl overflow-hidden border-2 border-rose-500/80 shadow-2xl shadow-rose-500/20 dark:shadow-[0_0_50px_rgba(244,63,94,0.4)] bg-slate-950 group">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentFilm.id}
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
-              className="relative w-full h-full"
-            >
-              <Image
-                src={currentFilm.posterUrl}
-                alt={currentFilm.title}
-                fill
-                priority
-                sizes="300px"
-                className="object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-
-              {/* Gradient Overlay & Content */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-black/60 flex flex-col justify-between p-4 sm:p-5">
-                {/* Top row with Korean title and rating badge */}
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-[11px] text-rose-300/90 font-medium tracking-wide truncate max-w-[170px]">
-                    {currentFilm.koreanTitle || "인기 추천작"}
-                  </p>
-
-                  {currentFilm.rating && (
-                    <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-300 text-[10px] font-bold">
+                  {film.rating && (
+                    <div className="absolute top-2.5 left-2.5 flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-950/80 backdrop-blur-sm text-amber-400 text-xs font-bold">
                       <Star className="w-3 h-3 fill-amber-400" />
-                      {currentFilm.rating}
-                    </span>
+                      <span>{film.rating}</span>
+                    </div>
                   )}
+
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <div className="w-11 h-11 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center shadow-lg">
+                      <Play className="w-5 h-5 fill-slate-950 ml-0.5" />
+                    </div>
+                  </div>
                 </div>
 
-                {/* Central Play Button */}
-                <div className="relative self-center">
-                  <div className="absolute -inset-2 rounded-full bg-rose-500/30 animate-ping pointer-events-none" />
-                  <motion.button
-                    whileHover={{ scale: 1.12 }}
-                    whileTap={{ scale: 0.92 }}
-                    type="button"
-                    onClick={() => handlePlayFilm(currentFilm)}
-                    aria-label={`Play trailer for ${currentFilm.title}`}
-                    className="relative w-14 h-14 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-600 hover:to-amber-600 text-white flex items-center justify-center shadow-xl shadow-rose-500/40 cursor-pointer"
-                  >
-                    <Play className="w-6 h-6 fill-white ml-0.5" />
-                  </motion.button>
-                </div>
-
-                {/* Bottom title & metadata */}
-                <div className="space-y-1 text-center">
-                  <h4 className="text-base sm:text-lg font-black text-white tracking-wider uppercase drop-shadow-md">
-                    {currentFilm.title}
-                  </h4>
-                  {currentFilm.genre && (
-                    <p className="text-[11px] text-slate-300 font-medium">
-                      {currentFilm.genre} {currentFilm.year ? `• ${currentFilm.year}` : ""}
-                    </p>
-                  )}
+                <div className="p-3.5 space-y-1">
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white truncate group-hover:text-amber-500 transition-colors">
+                    {displayTitle}
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                    {film.year}
+                    {film.genre ? ` • ${film.genre}` : ""}
+                  </p>
                 </div>
               </div>
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Left / Right Carousel Controls overlaying card */}
-          <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            onClick={onPrev}
-            type="button"
-            aria-label="Previous film"
-            className="absolute left-2.5 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 hover:bg-rose-500 text-white backdrop-blur-md transition-colors cursor-pointer z-30"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            onClick={onNext}
-            type="button"
-            aria-label="Next film"
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 hover:bg-rose-500 text-white backdrop-blur-md transition-colors cursor-pointer z-30"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </motion.button>
+            );
+          })}
         </div>
-
-        {/* Right Side Tilted Film (Clickable to jump next) */}
-        <motion.div
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          onClick={onNext}
-          title={`Switch to ${nextFilm.title}`}
-          className="hidden sm:block absolute right-4 sm:right-8 bottom-8 rotate-12 hover:rotate-6 opacity-60 hover:opacity-100 transition-all duration-300 z-10 w-36 sm:w-44 aspect-[3/4] rounded-2xl overflow-hidden border border-slate-300 dark:border-rose-500/40 bg-slate-900 shadow-xl hover:shadow-2xl cursor-pointer group"
-        >
-          <Image
-            src={nextFilm.posterUrl}
-            alt={nextFilm.title}
-            fill
-            sizes="180px"
-            className="object-cover group-hover:scale-105 transition-transform duration-500"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent p-3 flex flex-col justify-end text-left">
-            <span className="text-[10px] text-amber-300 font-bold uppercase tracking-wider">
-              {t("upNext")}
-            </span>
-            <p className="text-xs font-bold text-white tracking-wider uppercase truncate">
-              {nextFilm.title}
-            </p>
-          </div>
-        </motion.div>
-
-        {/* Bottom Arc Banner Ring */}
-        <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-[92%] max-w-xl py-2 px-4 rounded-t-[100px] border-t-2 border-rose-500/80 bg-gradient-to-b from-rose-500/15 via-rose-500/5 to-transparent text-[10px] sm:text-[11px] font-bold tracking-[0.22em] text-rose-700 dark:text-rose-200">
-          {t("arcBanner")}
-        </div>
-      </div>
-
-      {/* Film Carousel Selector Dots & Quick Thumbnails */}
-      <div className="flex items-center justify-center gap-2 pt-6 z-20">
-        {films.map((film, index) => {
-          const isActive = index === activeIndex;
-          return (
-            <button
-              key={film.id}
-              type="button"
-              onClick={() => onSelectFilm?.(index)}
-              title={film.title}
-              className={`transition-all rounded-full cursor-pointer flex items-center justify-center ${
-                isActive
-                  ? "w-8 h-2.5 bg-rose-500 shadow-md shadow-rose-500/40"
-                  : "w-2.5 h-2.5 bg-slate-300 dark:bg-slate-700 hover:bg-rose-400"
-              }`}
-            />
-          );
-        })}
-      </div>
-    </motion.section>
+      )}
+    </section>
   );
 }

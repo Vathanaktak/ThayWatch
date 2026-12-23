@@ -155,7 +155,7 @@ movie-app/
 
 - **Supported Languages:** English (`en`) and Khmer (`kh`, `ភាសាខ្មែរ`) managed via `src/i18n/` and toggled with `LanguageSwitcher`.
 - **Khmer Font:** Uses `Google_Sans` (`--font-google-sans`) enforced on `html[data-locale="kh"]` (including `.font-sans` and `.font-serif` headings) in `src/app/globals.css`.
-- **Translation Scope Rule:** Translate UI text, cards, buttons, modals, validation errors, genre categories (`src/features/genres/translateGenre.ts`), and actor nationalities (`src/features/actors/translateActor.ts`), **but keep proper actor names and movie/series title keywords untranslated**.
+- **Translation Scope Rule:** Translate UI text, cards, buttons, modals, validation errors, Khmer-produced film titles (`src/features/movies/translateMovie.ts`), genre categories (`src/features/genres/translateGenre.ts`), and Khmer actor names & nationalities (`src/features/actors/translateActor.ts`), **while keeping foreign actor names and foreign film titles untranslated**.
 - **Hydration Safety:** Never read `localStorage` inside `useState(() => ...)` initializers or render bodies in Client Components; always sync `localStorage` inside `useEffect` to prevent Next.js SSR hydration mismatches.
 
 ---

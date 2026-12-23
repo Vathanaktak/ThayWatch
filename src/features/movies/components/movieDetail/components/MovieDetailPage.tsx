@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ArrowLeft, ThumbsUp } from "lucide-react";
 import { MovieDetailHero } from "./MovieDetailHero";
 import { MovieCastList } from "./MovieCastList";
@@ -11,17 +11,17 @@ import { MovieDetail } from "../types";
 import { ReviewFormValues } from "../schema";
 
 const MOCK_MOVIE_DETAIL: MovieDetail = {
-  id: "stellar-requiem",
-  title: "Stellar Requiem",
-  genres: ["SCI-FI", "DRAMA"],
-  rating: 8.7,
+  id: "the-crocodile",
+  title: "The Crocodile",
+  genres: ["ACTION", "HORROR"],
+  rating: 8.5,
   reviewCount: 314,
-  year: 2024,
-  duration: "2h 32m",
-  language: "English",
-  director: "Jane Doe",
+  year: 2005,
+  duration: "1h 55m",
+  language: "Khmer",
+  director: "Mao Ayuth",
   synopsis:
-    "When a decaying star threatens to collapse an entire solar system, Commander Carter leads humanity's most daring mission across the fabric of spacetime, confronting both the infinite expanse and the limits of human will.",
+    "When a giant man-eating crocodile terrorizes a riverside village in Cambodia, a fearless hunter sets out to track down the beast and protect his family.",
   posterUrl: "/movie-pic/Crofilm.jpg",
   backdropUrl: "/movie-pic/Bormey.2e16d0ba.fill-960x540.jpg",
   ratingBreakdown: [
@@ -33,46 +33,46 @@ const MOCK_MOVIE_DETAIL: MovieDetail = {
   ],
   cast: [
     {
-      id: "1",
-      name: "Michael Hathaway",
-      role: "Commander Carter",
+      id: "preap-sovath",
+      name: "Preap Sovath",
+      role: "Lead Hunter",
       avatarUrl:
-        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200",
+        "https://4.bp.blogspot.com/-kgOqNG9Inlo/Vg0NZpzv0dI/AAAAAAAAACQ/1WZM0olup_E/s1600/PreapSovath.jpg",
     },
     {
-      id: "2",
-      name: "Elena Ross",
-      role: "Dr. Tahlia Vance",
+      id: "dy-saveth",
+      name: "Dy Saveth",
+      role: "Village Elder",
       avatarUrl:
-        "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200",
+        "https://cdn.angkordatabase.asia/imager/images/publications/a-filmography-of-norodom-sihanouk/20325/dy-saveth-moscow-festival-1969_4e57d52f89dc62001fa3deff5aab68af.jpg",
     },
     {
-      id: "3",
-      name: "Marcus Garfield",
-      role: "Agent Hayes",
+      id: "tep-rindaro",
+      name: "Tep Rindaro",
+      role: "River Captain",
       avatarUrl:
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200",
+        "https://alchetron.com/cdn/tep-rindaro-9f6e5284-c92e-4267-8618-a44e092449a-resize-750.jpeg",
     },
     {
-      id: "4",
-      name: "Sophia Schmidt",
-      role: "Emily Carter",
+      id: "keo-pich-pisey",
+      name: "Keo Pich Pisey",
+      role: "Villager",
       avatarUrl:
-        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200",
+        "https://ilarge.lisimg.com/image/1141720/740full-keo-pich-pisey.jpg",
     },
     {
-      id: "5",
-      name: "Aarav Patel",
-      role: "Pilot Thorne",
+      id: "shin-yubin",
+      name: "Shin Yubin",
+      role: "Lead Actress",
       avatarUrl:
-        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200",
+        "https://cdn01.justjared.com/wp-content/uploads/2023/05/yubin-cannes/cambodia-actress-yubin-shin-crutches-barefoot-cannes-red-carpet-04.jpg",
     },
     {
-      id: "6",
-      name: "Fiona Mitchell",
-      role: "Station AI voice",
+      id: "tharoth-sam",
+      name: "Tharoth Sam",
+      role: "Action Lead",
       avatarUrl:
-        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200",
+        "https://actor.b-cdn.net/original/5W0dqcNmIhNB4L9R2ECN2Q69QD6.jpg",
     },
   ],
   reviews: [
@@ -113,44 +113,44 @@ const MOCK_MOVIE_DETAIL: MovieDetail = {
   similarMovies: [
     {
       id: "s1",
-      title: "Kobe's Collapse",
+      title: "The Night Curse of Reatrei",
       year: 2024,
-      rating: 7.2,
+      rating: 8.6,
       posterUrl: "/movie-pic/The_Night_Curse_of_Reatrei.jpeg",
     },
     {
       id: "s2",
-      title: "The Wandering Moon",
-      year: 2023,
-      rating: 8.1,
+      title: "AMA",
+      year: 2025,
+      rating: 8.9,
       posterUrl: "/movie-pic/MV5BNjk3YzQzOTktM2FmYy00ODA3LTg3YzktNDkzYjY0NzdhNzdlXkEyXkFqcGc@._V1_.jpg",
     },
     {
       id: "s3",
-      title: "Dark Horizon",
-      year: 2021,
-      rating: 7.8,
+      title: "Where's My Head?",
+      year: 2024,
+      rating: 8.4,
       posterUrl: "/movie-pic/photo_2024-05-21 18_01_22.avif",
     },
     {
       id: "s4",
-      title: "Shadows in Panthera",
-      year: 2022,
-      rating: 8.3,
+      title: "Tum Teav",
+      year: 2003,
+      rating: 8.8,
       posterUrl: "/movie-pic/images.jpg",
     },
     {
       id: "s5",
-      title: "Midnight Resonance",
-      year: 2024,
-      rating: 7.6,
+      title: "The Offspring",
+      year: 2025,
+      rating: 8.3,
       posterUrl: "/movie-pic/images (1).jpg",
     },
     {
       id: "s6",
-      title: "The Last Orbit",
-      year: 2020,
-      rating: 6.9,
+      title: "Ancient Village",
+      year: 2026,
+      rating: 8.2,
       posterUrl: "/movie-pic/images (2).jpg",
     },
   ],
@@ -166,6 +166,60 @@ export default function MovieDetailPage({
   const [movie, setMovie] = useState<MovieDetail>(initialMovie);
   const [isWatchlisted, setIsWatchlisted] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("ThayWatch_watchlist");
+      const list: Array<{ id: string; title: string }> = raw
+        ? JSON.parse(raw)
+        : [];
+      setIsWatchlisted(
+        list.some((m) => m.id === movie.id || m.title === movie.title),
+      );
+    } catch {
+      setIsWatchlisted(false);
+    }
+  }, [movie.id, movie.title]);
+
+  const handleToggleWatchlist = () => {
+    try {
+      const raw = localStorage.getItem("ThayWatch_watchlist");
+      const list: Array<{
+        id: string;
+        title: string;
+        year?: number;
+        rating?: number;
+        genre?: string;
+        posterUrl?: string;
+        overview?: string;
+        director?: string;
+      }> = raw ? JSON.parse(raw) : [];
+
+      const exists = list.some(
+        (m) => m.id === movie.id || m.title === movie.title,
+      );
+      const updated = exists
+        ? list.filter((m) => m.id !== movie.id && m.title !== movie.title)
+        : [
+            ...list,
+            {
+              id: movie.id,
+              title: movie.title,
+              year: movie.year,
+              rating: movie.rating,
+              genre: movie.genres[0] || "Film",
+              posterUrl: movie.posterUrl,
+              overview: movie.synopsis,
+              director: movie.director,
+            },
+          ];
+
+      setIsWatchlisted(!exists);
+      localStorage.setItem("ThayWatch_watchlist", JSON.stringify(updated));
+      window.dispatchEvent(new Event("storage"));
+      window.dispatchEvent(new Event("ThayWatch-session-changed"));
+    } catch {}
+  };
 
   const handleAddReview = (data: ReviewFormValues) => {
     const newReview = {
@@ -206,7 +260,7 @@ export default function MovieDetailPage({
           movie={movie}
           isWatchlisted={isWatchlisted}
           isLiked={isLiked}
-          onToggleWatchlist={() => setIsWatchlisted((prev) => !prev)}
+          onToggleWatchlist={handleToggleWatchlist}
           onToggleLike={() => setIsLiked((prev) => !prev)}
         />
 

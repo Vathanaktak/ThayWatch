@@ -37,6 +37,7 @@ import type {
 import { INITIAL_PROFILE, SAMPLE_MOVIES } from "../mock-up-data";
 import { EmptyState } from "./EmptyState";
 import { MovieCard } from "./MovieCard";
+import { useMovieTitle } from "@/features/movies/translateMovie";
 
 export function UserProfileDashboard() {
   const router = useRouter();
@@ -116,25 +117,8 @@ export function UserProfileDashboard() {
   };
 
   return (
-    <div
-      className={`min-h-screen font-sans transition-colors duration-300 ${
-        isDark ? "bg-[#0b0b10] text-gray-100" : "bg-slate-50 text-slate-800"
-      }`}
-    >
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div
-          className={`absolute -top-40 -left-40 w-96 h-96 rounded-full blur-3xl opacity-20 ${
-            isDark ? "bg-amber-600" : "bg-amber-300"
-          }`}
-        />
-        <div
-          className={`absolute top-1/3 -right-40 w-96 h-96 rounded-full blur-3xl opacity-15 ${
-            isDark ? "bg-purple-800" : "bg-purple-300"
-          }`}
-        />
-      </div>
-
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0a0a0c] text-slate-900 dark:text-slate-100 font-sans transition-colors">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <HeaderHero
           isDark={isDark}
           profile={profile}
@@ -281,20 +265,8 @@ function HeaderHero({
   onSignOut: () => void;
 }) {
   return (
-    <div
-      className={`p-6 sm:p-8 rounded-3xl border transition-colors mb-8 shadow-xl relative overflow-hidden ${
-        isDark
-          ? "bg-[#13131c] border-[#1f1f2e]"
-          : "bg-white border-slate-200/80 shadow-slate-200/50"
-      }`}
-    >
-      <div
-        className={`absolute top-0 right-0 w-80 h-80 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20 ${
-          isDark ? "bg-amber-500/5" : "bg-amber-500/10"
-        }`}
-      />
-
-      <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-6 relative z-10">
+    <div className="p-6 sm:p-7 rounded-2xl border bg-white dark:bg-slate-900/70 border-slate-200 dark:border-slate-800 mb-6">
+      <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-6">
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
           <div className="relative group">
             <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl overflow-hidden ring-4 ring-amber-500/20 shadow-2xl bg-gray-800">
@@ -419,21 +391,17 @@ function TabNavigation({
   ];
 
   return (
-    <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none border-b border-gray-800/40">
+    <div className="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none border-b border-slate-200 dark:border-slate-800">
       {tabs.map((tab) => {
         const isActive = activeTab === tab;
         return (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`relative px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all duration-200 ${
+            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${
               isActive
-                ? isDark
-                  ? "bg-transparent text-amber-400 border-2 border-[#d97706] shadow-lg shadow-amber-500/10"
-                  : "bg-amber-500 text-white border-2 border-amber-600 shadow-md"
-                : isDark
-                  ? "text-gray-400 hover:text-gray-200 hover:bg-[#151522]"
-                  : "text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
+                ? "bg-amber-500 text-slate-950"
+                : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70"
             }`}
           >
             {tab}
@@ -488,44 +456,25 @@ function OverviewTab({
   ];
 
   return (
-    <div className="space-y-8">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {stats.map((stat) => (
-          <motion.div
+          <div
             key={stat.id}
-            whileHover={{ y: -3 }}
-            className={`p-6 rounded-2xl border transition-all duration-200 relative overflow-hidden shadow-lg flex flex-col justify-between ${
-              isDark
-                ? "bg-[#13131c] border-[#1f1f2e]"
-                : "bg-white border-slate-200 shadow-slate-100"
-            }`}
+            className="p-5 rounded-2xl border bg-white dark:bg-slate-900/70 border-slate-200 dark:border-slate-800 flex items-center justify-between"
           >
-            <div
-              className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${stat.bgGradient}`}
-            />
-
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-3xl">{stat.emoji}</span>
-              <div
-                className={`p-2 rounded-xl ${isDark ? "bg-[#1b1b28]" : "bg-slate-100"}`}
-              >
-                {stat.icon}
-              </div>
-            </div>
-
             <div>
-              <div
-                className={`text-4xl font-extrabold tracking-tight mb-1 ${stat.color}`}
-              >
+              <div className={`text-3xl font-bold tracking-tight ${stat.color}`}>
                 {stat.count}
               </div>
-              <div
-                className={`text-xs font-semibold uppercase tracking-wider ${isDark ? "text-gray-400" : "text-slate-500"}`}
-              >
+              <div className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">
                 {stat.title}
               </div>
             </div>
-          </motion.div>
+            <div className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800">
+              {stat.icon}
+            </div>
+          </div>
         ))}
       </div>
 
@@ -689,6 +638,8 @@ function ReviewsTab({
   isDark: boolean;
   reviews: ProfileReview[];
 }) {
+  const translateTitle = useMovieTitle();
+
   return (
     <div
       className={`p-6 rounded-2xl border ${isDark ? "bg-[#13131c] border-[#1f1f2e]" : "bg-white border-slate-200"}`}
@@ -720,7 +671,7 @@ function ReviewsTab({
                 <h3
                   className={`font-bold text-base ${isDark ? "text-amber-400" : "text-amber-600"}`}
                 >
-                  {rev.movieTitle}
+                  {translateTitle(rev.movieTitle)}
                 </h3>
                 <span
                   className={`text-xs ${isDark ? "text-gray-500" : "text-slate-400"}`}

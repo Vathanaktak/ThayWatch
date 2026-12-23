@@ -1,6 +1,9 @@
+"use client";
+
 import { Star, Trash2 } from "lucide-react";
 
 import type { MovieCategory, ProfileMovie } from "../types";
+import { useMovieTitle } from "@/features/movies/translateMovie";
 
 interface MovieCardProps {
   movie: ProfileMovie;
@@ -15,6 +18,9 @@ export function MovieCard({
   category,
   onRemove,
 }: MovieCardProps) {
+  const translateTitle = useMovieTitle();
+  const displayTitle = translateTitle(movie.title);
+
   return (
     <div
       className={`group rounded-xl overflow-hidden border transition-all duration-200 relative ${
@@ -26,7 +32,7 @@ export function MovieCard({
       <div className="aspect-[2/3] w-full relative overflow-hidden bg-gray-900">
         <img
           src={movie.image}
-          alt={movie.title}
+          alt={displayTitle}
           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-3">
@@ -49,7 +55,7 @@ export function MovieCard({
         <h4
           className={`text-sm font-bold truncate ${isDark ? "text-gray-100" : "text-slate-800"}`}
         >
-          {movie.title}
+          {displayTitle}
         </h4>
         <div className="flex items-center justify-between text-xs mt-1 text-gray-400">
           <span>{movie.year}</span>

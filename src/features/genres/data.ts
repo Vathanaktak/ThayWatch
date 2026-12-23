@@ -13,27 +13,24 @@ export const INITIAL_GENRES: Genre[] = [
     films: [
       {
         id: "act-1",
-        title: "Shadow Protocol",
-        year: 2024,
-        rating: 8.1,
-        posterUrl:
-          "/movie-pic/Crofilm.jpg",
+        title: "The Crocodile",
+        year: 2005,
+        rating: 8.5,
+        posterUrl: "/movie-pic/Crofilm.jpg",
       },
       {
         id: "act-2",
-        title: "Apex Predator",
-        year: 2024,
-        rating: 7.4,
-        posterUrl:
-          "/movie-pic/The_Night_Curse_of_Reatrei.jpeg",
+        title: "Ancient Village",
+        year: 2026,
+        rating: 8.2,
+        posterUrl: "/movie-pic/images (2).jpg",
       },
       {
         id: "act-3",
-        title: "The Neon Meridian",
-        year: 2024,
-        rating: 7.9,
-        posterUrl:
-          "/movie-pic/MV5BNjk3YzQzOTktM2FmYy00ODA3LTg3YzktNDkzYjY0NzdhNzdlXkEyXkFqcGc@._V1_.jpg",
+        title: "The Dark Mother",
+        year: 2023,
+        rating: 8.7,
+        posterUrl: "/movie-pic/Bormey.2e16d0ba.fill-960x540.jpg",
       },
     ],
   },
@@ -49,27 +46,24 @@ export const INITIAL_GENRES: Genre[] = [
     films: [
       {
         id: "adv-1",
-        title: "Lost Horizon",
-        year: 2023,
-        rating: 8.5,
-        posterUrl:
-          "/movie-pic/Bormey.2e16d0ba.fill-960x540.jpg",
+        title: "Ancient Village",
+        year: 2026,
+        rating: 8.2,
+        posterUrl: "/movie-pic/images (2).jpg",
       },
       {
         id: "adv-2",
-        title: "Realm of Giants",
-        year: 2024,
-        rating: 7.8,
-        posterUrl:
-          "/movie-pic/photo_2024-05-21 18_01_22.avif",
+        title: "The Crocodile",
+        year: 2005,
+        rating: 8.5,
+        posterUrl: "/movie-pic/Crofilm.jpg",
       },
       {
         id: "adv-3",
-        title: "The Forgotten Island",
-        year: 2022,
-        rating: 8.0,
-        posterUrl:
-          "/movie-pic/images.jpg",
+        title: "Tep Thida Pkol Meas",
+        year: 2021,
+        rating: 8.3,
+        posterUrl: "/movie-pic/b37c149afd8a46f569923e734bbe9ad1.jpg",
       },
     ],
   },
@@ -85,27 +79,24 @@ export const INITIAL_GENRES: Genre[] = [
     films: [
       {
         id: "ani-1",
-        title: "Spirited Tales",
-        year: 2023,
-        rating: 8.8,
-        posterUrl:
-          "/movie-pic/images (1).jpg",
+        title: "Tep Thida Pkol Meas",
+        year: 2021,
+        rating: 8.3,
+        posterUrl: "/movie-pic/b37c149afd8a46f569923e734bbe9ad1.jpg",
       },
       {
         id: "ani-2",
-        title: "Neon Cyberia",
-        year: 2024,
+        title: "Ancient Village",
+        year: 2026,
         rating: 8.2,
-        posterUrl:
-          "/movie-pic/images (2).jpg",
+        posterUrl: "/movie-pic/images (2).jpg",
       },
       {
         id: "ani-3",
-        title: "The Little Dreamer",
-        year: 2023,
-        rating: 8.0,
-        posterUrl:
-          "/movie-pic/images (3).jpg",
+        title: "The Offspring",
+        year: 2025,
+        rating: 8.3,
+        posterUrl: "/movie-pic/images (1).jpg",
       },
     ],
   },
@@ -121,27 +112,24 @@ export const INITIAL_GENRES: Genre[] = [
     films: [
       {
         id: "com-1",
-        title: "Laughing Gas",
-        year: 2024,
-        rating: 7.6,
-        posterUrl:
-          "/movie-pic/e8798a_22d5862ea7824ae0ac17770eb85ffe71~mv2.avif",
+        title: "Missing Body",
+        year: 2026,
+        rating: 7.9,
+        posterUrl: "/movie-pic/images (3).jpg",
       },
       {
         id: "com-2",
-        title: "The Great Heist",
-        year: 2023,
-        rating: 7.8,
-        posterUrl:
-          "/movie-pic/b37c149afd8a46f569923e734bbe9ad1.jpg",
+        title: "Ancient Village",
+        year: 2026,
+        rating: 8.2,
+        posterUrl: "/movie-pic/images (2).jpg",
       },
       {
         id: "com-3",
-        title: "Chaos Theory",
-        year: 2024,
-        rating: 7.4,
-        posterUrl:
-          "/movie-pic/Crofilm.jpg",
+        title: "Tep Thida Pkol Meas",
+        year: 2021,
+        rating: 8.3,
+        posterUrl: "/movie-pic/b37c149afd8a46f569923e734bbe9ad1.jpg",
       },
     ],
   },
@@ -157,27 +145,25 @@ export const INITIAL_GENRES: Genre[] = [
     films: [
       {
         id: "crm-1",
-        title: "Fracture Point",
-        year: 2023,
-        rating: 8.3,
-        posterUrl:
-          "/movie-pic/The_Night_Curse_of_Reatrei.jpeg",
+        title: "Where's My Head?",
+        year: 2024,
+        rating: 8.4,
+        posterUrl: "/movie-pic/photo_2024-05-21 18_01_22.avif",
       },
       {
         id: "crm-2",
-        title: "Midnight Syndicate",
-        year: 2024,
+        title: "Missing Body",
+        year: 2026,
         rating: 7.9,
-        posterUrl:
-          "/movie-pic/MV5BNjk3YzQzOTktM2FmYy00ODA3LTg3YzktNDkzYjY0NzdhNzdlXkEyXkFqcGc@._V1_.jpg",
+        posterUrl: "/movie-pic/images (3).jpg",
       },
       {
         id: "crm-3",
-        title: "Silent Witness",
-        year: 2022,
+        title: "Unseen Doctor",
+        year: 2025,
         rating: 8.1,
         posterUrl:
-          "/movie-pic/Bormey.2e16d0ba.fill-960x540.jpg",
+          "/movie-pic/e8798a_22d5862ea7824ae0ac17770eb85ffe71~mv2.avif",
       },
     ],
   },
@@ -193,27 +179,24 @@ export const INITIAL_GENRES: Genre[] = [
     films: [
       {
         id: "drm-1",
-        title: "The Glass Garden",
-        year: 2022,
-        rating: 8.5,
-        posterUrl:
-          "/movie-pic/photo_2024-05-21 18_01_22.avif",
+        title: "Tum Teav",
+        year: 2003,
+        rating: 8.8,
+        posterUrl: "/movie-pic/images.jpg",
       },
       {
         id: "drm-2",
-        title: "Silent Resonance",
-        year: 2023,
-        rating: 8.2,
-        posterUrl:
-          "/movie-pic/images.jpg",
+        title: "The Offspring",
+        year: 2025,
+        rating: 8.3,
+        posterUrl: "/movie-pic/images (1).jpg",
       },
       {
         id: "drm-3",
-        title: "A Winter's Tale",
-        year: 2024,
-        rating: 7.9,
-        posterUrl:
-          "/movie-pic/images (1).jpg",
+        title: "Tep Thida Pkol Meas",
+        year: 2021,
+        rating: 8.3,
+        posterUrl: "/movie-pic/b37c149afd8a46f569923e734bbe9ad1.jpg",
       },
     ],
   },
@@ -229,27 +212,25 @@ export const INITIAL_GENRES: Genre[] = [
     films: [
       {
         id: "hor-1",
-        title: "Hollow Whisper",
+        title: "The Night Curse of Reatrei",
         year: 2024,
-        rating: 7.5,
-        posterUrl:
-          "/movie-pic/images (2).jpg",
+        rating: 8.6,
+        posterUrl: "/movie-pic/The_Night_Curse_of_Reatrei.jpeg",
       },
       {
         id: "hor-2",
-        title: "Dark Entity",
-        year: 2023,
-        rating: 7.1,
+        title: "AMA",
+        year: 2025,
+        rating: 8.9,
         posterUrl:
-          "/movie-pic/images (3).jpg",
+          "/movie-pic/MV5BNjk3YzQzOTktM2FmYy00ODA3LTg3YzktNDkzYjY0NzdhNzdlXkEyXkFqcGc@._V1_.jpg",
       },
       {
         id: "hor-3",
-        title: "The Blood Moon",
-        year: 2024,
-        rating: 7.8,
-        posterUrl:
-          "/movie-pic/e8798a_22d5862ea7824ae0ac17770eb85ffe71~mv2.avif",
+        title: "The Dark Mother",
+        year: 2023,
+        rating: 8.7,
+        posterUrl: "/movie-pic/Bormey.2e16d0ba.fill-960x540.jpg",
       },
     ],
   },
@@ -265,27 +246,24 @@ export const INITIAL_GENRES: Genre[] = [
     films: [
       {
         id: "rom-1",
-        title: "Eternal Sunlight",
-        year: 2023,
-        rating: 8.3,
-        posterUrl:
-          "/movie-pic/b37c149afd8a46f569923e734bbe9ad1.jpg",
+        title: "Tum Teav",
+        year: 2003,
+        rating: 8.8,
+        posterUrl: "/movie-pic/images.jpg",
       },
       {
         id: "rom-2",
-        title: "Paris in Rain",
-        year: 2024,
-        rating: 7.6,
-        posterUrl:
-          "/movie-pic/Crofilm.jpg",
+        title: "Tep Thida Pkol Meas",
+        year: 2021,
+        rating: 8.3,
+        posterUrl: "/movie-pic/b37c149afd8a46f569923e734bbe9ad1.jpg",
       },
       {
         id: "rom-3",
-        title: "Whispers of Autumn",
-        year: 2022,
-        rating: 8.0,
-        posterUrl:
-          "/movie-pic/The_Night_Curse_of_Reatrei.jpeg",
+        title: "The Offspring",
+        year: 2025,
+        rating: 8.3,
+        posterUrl: "/movie-pic/images (1).jpg",
       },
     ],
   },
@@ -301,27 +279,25 @@ export const INITIAL_GENRES: Genre[] = [
     films: [
       {
         id: "sci-1",
-        title: "Stellar Requiem",
-        year: 2024,
-        rating: 8.7,
-        posterUrl:
-          "/movie-pic/MV5BNjk3YzQzOTktM2FmYy00ODA3LTg3YzktNDkzYjY0NzdhNzdlXkEyXkFqcGc@._V1_.jpg",
+        title: "Ancient Village",
+        year: 2026,
+        rating: 8.2,
+        posterUrl: "/movie-pic/images (2).jpg",
       },
       {
         id: "sci-2",
-        title: "Quantum Fracture",
-        year: 2023,
-        rating: 8.2,
-        posterUrl:
-          "/movie-pic/Bormey.2e16d0ba.fill-960x540.jpg",
+        title: "The Offspring",
+        year: 2025,
+        rating: 8.3,
+        posterUrl: "/movie-pic/images (1).jpg",
       },
       {
         id: "sci-3",
-        title: "Solaris Edge",
-        year: 2024,
-        rating: 7.6,
+        title: "Unseen Doctor",
+        year: 2025,
+        rating: 8.1,
         posterUrl:
-          "/movie-pic/photo_2024-05-21 18_01_22.avif",
+          "/movie-pic/e8798a_22d5862ea7824ae0ac17770eb85ffe71~mv2.avif",
       },
     ],
   },
@@ -337,27 +313,26 @@ export const INITIAL_GENRES: Genre[] = [
     films: [
       {
         id: "thr-1",
-        title: "Crimson Harbinger",
-        year: 2024,
-        rating: 8.4,
+        title: "AMA",
+        year: 2025,
+        rating: 8.9,
         posterUrl:
-          "/movie-pic/images.jpg",
+          "/movie-pic/MV5BNjk3YzQzOTktM2FmYy00ODA3LTg3YzktNDkzYjY0NzdhNzdlXkEyXkFqcGc@._V1_.jpg",
       },
       {
         id: "thr-2",
-        title: "Blind Trust",
-        year: 2023,
-        rating: 7.7,
-        posterUrl:
-          "/movie-pic/images (1).jpg",
+        title: "Where's My Head?",
+        year: 2024,
+        rating: 8.4,
+        posterUrl: "/movie-pic/photo_2024-05-21 18_01_22.avif",
       },
       {
         id: "thr-3",
-        title: "Zero Hour",
-        year: 2024,
-        rating: 8.0,
+        title: "Unseen Doctor",
+        year: 2025,
+        rating: 8.1,
         posterUrl:
-          "/movie-pic/images (2).jpg",
+          "/movie-pic/e8798a_22d5862ea7824ae0ac17770eb85ffe71~mv2.avif",
       },
     ],
   },

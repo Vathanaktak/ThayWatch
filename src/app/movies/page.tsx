@@ -6,6 +6,7 @@ import { MovieGrid } from "@/features/movies/components/MovieGrid";
 import { MoviePagination } from "@/features/movies/components/MoivePagination";
 import { useMoviesFilter } from "@/features/movies/hooks/useMoviesFilter";
 import { INITIAL_MOVIES } from "@/features/movies/data";
+import { MOCK_ACTORS } from "@/features/actors/service";
 import { Movie } from "@/features/movies/types";
 import MovieDetailPage from "@/features/movies/components/movieDetail/components/MovieDetailPage";
 import { MovieDetail } from "@/features/movies/components/movieDetail/types";
@@ -119,38 +120,58 @@ export default function ThayWatchApp() {
   const themeClasses =
     "bg-slate-50 text-slate-900 dark:bg-[#0a0a0c] dark:text-slate-100 selection:bg-amber-400 selection:text-amber-950 dark:selection:bg-amber-500/30 dark:selection:text-amber-300";
 
-  const mapMovieToDetail = (movie: Movie): MovieDetail => ({
-    id: movie.id,
-    title: movie.title,
-    genres: [movie.genre],
-    rating: movie.rating,
-    reviewCount: 0,
-    year: movie.year,
-    duration: movie.duration,
-    language: movie.language,
-    director: movie.director,
-    synopsis: movie.synopsis,
-    posterUrl: movie.posterUrl,
-    backdropUrl: movie.backdropUrl || movie.posterUrl,
-    ratingBreakdown: [
-      { stars: 5, count: 0 },
-      { stars: 4, count: 0 },
-      { stars: 3, count: 0 },
-      { stars: 2, count: 0 },
-      { stars: 1, count: 0 },
-    ],
-    cast: [],
-    reviews: [],
-    similarMovies: INITIAL_MOVIES.filter((item) => item.id !== movie.id)
-      .slice(0, 6)
-      .map((item) => ({
-        id: item.id,
-        title: item.title,
-        year: item.year,
-        rating: item.rating,
-        posterUrl: item.posterUrl,
+  const mapMovieToDetail = (movie: Movie): MovieDetail => {
+    const matchedActors = MOCK_ACTORS.filter(
+      (actor) =>
+        actor.knownFor.toLowerCase() === movie.title.toLowerCase() ||
+        actor.additionalFilms?.some(
+          (f) => f.toLowerCase() === movie.title.toLowerCase(),
+        ) ||
+        actor.filmography.some(
+          (f) => f.title.toLowerCase() === movie.title.toLowerCase(),
+        ),
+    );
+    const castSource =
+      matchedActors.length > 0 ? matchedActors : MOCK_ACTORS.slice(0, 4);
+
+    return {
+      id: movie.id,
+      title: movie.title,
+      genres: [movie.genre],
+      rating: movie.rating,
+      reviewCount: 0,
+      year: movie.year,
+      duration: movie.duration,
+      language: movie.language,
+      director: movie.director,
+      synopsis: movie.synopsis,
+      posterUrl: movie.posterUrl,
+      backdropUrl: movie.backdropUrl || movie.posterUrl,
+      ratingBreakdown: [
+        { stars: 5, count: 0 },
+        { stars: 4, count: 0 },
+        { stars: 3, count: 0 },
+        { stars: 2, count: 0 },
+        { stars: 1, count: 0 },
+      ],
+      cast: castSource.slice(0, 6).map((actor) => ({
+        id: actor.id,
+        name: actor.name,
+        role: "Cast",
+        avatarUrl: actor.avatarUrl,
       })),
-  });
+      reviews: [],
+      similarMovies: INITIAL_MOVIES.filter((item) => item.id !== movie.id)
+        .slice(0, 6)
+        .map((item) => ({
+          id: item.id,
+          title: item.title,
+          year: item.year,
+          rating: item.rating,
+          posterUrl: item.posterUrl,
+        })),
+    };
+  };
 
   if (selectedMovie) {
     return (

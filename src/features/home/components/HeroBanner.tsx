@@ -16,6 +16,7 @@ import { FEATURED_HERO_MOVIES, HERO_MOVIE } from "@/features/home/mock-up";
 import { WatchModal } from "./WatchModal";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslations } from "@/i18n/navigation";
+import { useMovieTitle } from "@/features/movies/translateMovie";
 
 interface HeroBannerProps {
   movie?: Movie;
@@ -44,6 +45,9 @@ export function HeroBanner({ movie, movies }: HeroBannerProps) {
   const currentMovie = heroMovies[currentIndex] || heroMovies[0] || HERO_MOVIE;
   const nextIndex = (currentIndex + 1) % heroMovies.length;
   const nextMovie = heroMovies[nextIndex] || heroMovies[0] || HERO_MOVIE;
+  const translateTitle = useMovieTitle();
+  const currentTitle = translateTitle(currentMovie.title);
+  const nextTitle = translateTitle(nextMovie.title);
   const secondsRemaining = Math.max(1, Math.ceil((100 - progress) / 10));
 
   // 10-second timer to advance to next movie
@@ -196,8 +200,8 @@ export function HeroBanner({ movie, movies }: HeroBannerProps) {
               type="button"
               onClick={handleNext}
               className="p-2 rounded-xl bg-slate-950/60 hover:bg-slate-900 border border-white/10 text-white backdrop-blur-md transition-all active:scale-90 cursor-pointer"
-              title={`Next: ${nextMovie.title}`}
-              aria-label={`Next: ${nextMovie.title}`}
+              title={`Next: ${nextTitle}`}
+              aria-label={`Next: ${nextTitle}`}
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -220,7 +224,7 @@ export function HeroBanner({ movie, movies }: HeroBannerProps) {
               <div className="hidden sm:block w-36 h-52 md:w-44 md:h-64 rounded-2xl overflow-hidden shadow-2xl shrink-0 border border-white/15 ring-2 ring-black/40">
                 <img
                   src={currentMovie.posterUrl}
-                  alt={currentMovie.title}
+                  alt={currentTitle}
                   className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                 />
               </div>
@@ -255,7 +259,7 @@ export function HeroBanner({ movie, movies }: HeroBannerProps) {
                 </div>
 
                 <h1 className="text-3xl sm:text-5xl font-serif font-bold tracking-tight text-white drop-shadow-md">
-                  {currentMovie.title}
+                  {currentTitle}
                 </h1>
 
                 <p className="text-xs sm:text-sm text-slate-300 line-clamp-3 leading-relaxed">
@@ -312,7 +316,7 @@ export function HeroBanner({ movie, movies }: HeroBannerProps) {
                   >
                     <span className="text-amber-400 font-bold">{t("next")}</span>
                     <span className="truncate max-w-[110px]">
-                      {nextMovie.title}
+                      {nextTitle}
                     </span>
                     <ChevronRight className="w-3.5 h-3.5 text-amber-400" />
                   </button>
@@ -325,7 +329,7 @@ export function HeroBanner({ movie, movies }: HeroBannerProps) {
           <div
             onClick={handleNext}
             className="hidden lg:flex flex-col gap-2.5 p-3.5 rounded-2xl bg-slate-950/75 hover:bg-slate-950/95 border border-white/15 hover:border-amber-500/50 backdrop-blur-md shadow-2xl transition-all duration-300 hover:scale-[1.03] cursor-pointer w-64 shrink-0 group/next select-none"
-            title={`Click to switch to ${nextMovie.title}`}
+            title={`Click to switch to ${nextTitle}`}
           >
             <div className="flex items-center justify-between text-[11px] font-bold">
               <span className="flex items-center gap-1.5 uppercase tracking-wider text-amber-400">
@@ -341,7 +345,7 @@ export function HeroBanner({ movie, movies }: HeroBannerProps) {
               <div className="relative w-14 h-20 rounded-xl overflow-hidden shrink-0 border border-white/10 shadow-md">
                 <img
                   src={nextMovie.posterUrl}
-                  alt={nextMovie.title}
+                  alt={nextTitle}
                   className="w-full h-full object-cover group-hover/next:scale-110 transition-transform duration-300"
                 />
                 <div className="absolute inset-0 bg-black/30 group-hover/next:bg-black/10 transition-colors flex items-center justify-center">
@@ -351,7 +355,7 @@ export function HeroBanner({ movie, movies }: HeroBannerProps) {
 
               <div className="min-w-0 flex-1">
                 <h4 className="text-xs font-bold text-white truncate group-hover/next:text-amber-400 transition-colors">
-                  {nextMovie.title}
+                  {nextTitle}
                 </h4>
                 <p className="text-[11px] text-slate-400 truncate mt-0.5">
                   {nextMovie.genres?.[0] || "Featured"} • {nextMovie.year}
@@ -389,8 +393,8 @@ export function HeroBanner({ movie, movies }: HeroBannerProps) {
                     ? "w-8 h-2 bg-slate-700"
                     : "w-2 h-2 bg-slate-600/80 hover:bg-slate-400"
                 }`}
-                title={`Jump to ${m.title}`}
-                aria-label={`Jump to ${m.title}`}
+                title={`Jump to ${translateTitle(m.title)}`}
+                aria-label={`Jump to ${translateTitle(m.title)}`}
               >
                 {isActive && (
                   <div

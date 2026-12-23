@@ -7,26 +7,35 @@ import { ActorGrid } from "@/features/actors/components/ActorGrid";
 import { AddActorModal } from "@/features/actors/components/AddActorModal";
 import { MOCK_ACTORS } from "@/features/actors/service";
 import { Actor } from "@/features/actors/types";
-import { getTranslatedNationality } from "@/features/actors/translateActor";
+import {
+  getTranslatedActorName,
+  getTranslatedNationality,
+} from "@/features/actors/translateActor";
+import { useMovieTitle } from "@/features/movies/translateMovie";
 import { useTranslations } from "@/i18n/navigation";
 
 export default function DirectoryPage() {
   const t = useTranslations("actors");
+  const translateMovieTitle = useMovieTitle();
   const [actors, setActors] = useState<Actor[]>(MOCK_ACTORS);
   const [searchQuery, setSearchQuery] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const query = searchQuery.toLowerCase();
   const filteredActors = actors.filter((actor) => {
+    const localizedName = getTranslatedActorName(actor.name, t).toLowerCase();
     const localizedNat = getTranslatedNationality(
       actor.nationality,
       t,
     ).toLowerCase();
+    const localizedKnownFor = translateMovieTitle(actor.knownFor).toLowerCase();
     return (
       actor.name.toLowerCase().includes(query) ||
+      localizedName.includes(query) ||
       actor.nationality.toLowerCase().includes(query) ||
       localizedNat.includes(query) ||
-      actor.knownFor.toLowerCase().includes(query)
+      actor.knownFor.toLowerCase().includes(query) ||
+      localizedKnownFor.includes(query)
     );
   });
 
@@ -35,8 +44,8 @@ export default function DirectoryPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#07080b] text-slate-900 dark:text-slate-100 transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6 sm:space-y-8">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0a0a0c] text-slate-900 dark:text-slate-100 transition-colors">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         {/* Header Bar */}
         <header className="flex items-center justify-between">
           <div>

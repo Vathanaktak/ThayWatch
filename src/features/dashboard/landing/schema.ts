@@ -7,7 +7,7 @@ export const searchFilterSchema = z.object({
     .max(50, "Keyword must be under 50 characters")
     .optional()
     .or(z.literal("")),
-  genre: z.enum(["All", "Action", "Thriller", "Drama", "School", "Sci-Fi"]),
+  genre: z.enum(["All", "Horror", "Action", "Thriller", "Drama", "Mystery"]),
   sortBy: z.enum(["Popularity", "Latest", "Top Rated"]),
 });
 

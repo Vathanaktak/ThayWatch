@@ -1,5 +1,8 @@
+"use client";
+
 import { Star } from "lucide-react";
 import { MovieGridItem } from "../types";
+import { useMovieTitle } from "../translateMovie";
 
 interface MovieGridCardProps {
   movie: MovieGridItem;
@@ -12,6 +15,9 @@ export function MovieGridCard({
   onClick,
   isDark = true,
 }: MovieGridCardProps) {
+  const translateTitle = useMovieTitle();
+  const displayTitle = translateTitle(movie.title);
+
   return (
     <div
       onClick={onClick}
@@ -25,7 +31,7 @@ export function MovieGridCard({
       {movie.posterUrl ? (
         <img
           src={movie.posterUrl}
-          alt={movie.title}
+          alt={displayTitle}
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
       ) : (
@@ -43,7 +49,7 @@ export function MovieGridCard({
       {/* Bottom Gradient Overlay & Details */}
       <div className="relative z-10 p-4 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent flex flex-col justify-end space-y-1">
         <h3 className="text-sm font-semibold text-white tracking-wide group-hover:text-amber-400 transition-colors line-clamp-1">
-          {movie.title}
+          {displayTitle}
         </h3>
         <p
           className={`text-[11px] font-medium ${isDark ? "text-slate-400" : "text-slate-300"}`}

@@ -14,6 +14,7 @@ import {
 import { Movie } from "@/features/home/type";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslations } from "@/i18n/navigation";
+import { useMovieTitle } from "@/features/movies/translateMovie";
 
 interface WatchModalProps {
   movie: Movie | null;
@@ -23,6 +24,7 @@ interface WatchModalProps {
 
 export function WatchModal({ movie, isOpen, onClose }: WatchModalProps) {
   const t = useTranslations("genres");
+  const translateTitle = useMovieTitle();
   const [isPlaying, setIsPlaying] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -58,6 +60,8 @@ export function WatchModal({ movie, isOpen, onClose }: WatchModalProps) {
   }, [movie, isOpen, onClose]);
 
   if (!isOpen || !movie) return null;
+
+  const displayTitle = translateTitle(movie.title);
 
   const toggleWatchlist = () => {
     try {
@@ -149,7 +153,7 @@ export function WatchModal({ movie, isOpen, onClose }: WatchModalProps) {
             {isPlaying ? (
               <iframe
                 src="https://www.youtube-nocookie.com/embed/iO-dPbpn-1Y?autoplay=1&mute=0&controls=1&modestbranding=1&rel=0"
-                title={`${movie.title} Video`}
+                title={`${displayTitle} Video`}
                 className="w-full h-full border-0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
@@ -158,7 +162,7 @@ export function WatchModal({ movie, isOpen, onClose }: WatchModalProps) {
               <div className="relative w-full h-full">
                 <img
                   src={movie.backdropUrl || movie.posterUrl}
-                  alt={movie.title}
+                  alt={displayTitle}
                   className="w-full h-full object-cover brightness-60"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0f1117] via-transparent to-black/40" />
@@ -208,7 +212,7 @@ export function WatchModal({ movie, isOpen, onClose }: WatchModalProps) {
                 </div>
 
                 <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                  {movie.title}
+                  {displayTitle}
                 </h2>
               </div>
 

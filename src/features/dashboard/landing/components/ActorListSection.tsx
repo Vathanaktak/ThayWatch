@@ -3,9 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, Users } from "lucide-react";
-import { motion } from "framer-motion";
-import { GlowBadge } from "@/components/ui/GlowBadge";
+import { ArrowRight } from "lucide-react";
 import {
   getStoredUser,
   type DemoAccount,
@@ -43,52 +41,28 @@ export function ActorListSection({ actors }: { actors: Actor[] }) {
   };
 
   return (
-    <section id="actors" className="py-6 space-y-6">
-      {/* Header bar with neon badge */}
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-      >
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <Link
-              href={actorsDestination}
-              onClick={handleActorsClick}
-              className="group/badge"
-            >
-              <GlowBadge
-                variant="primary"
-                className="cursor-pointer group-hover/badge:brightness-110"
-              >
-                <Users className="w-3.5 h-3.5 text-rose-500" />
-                <span>{t("featuredCast")}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
-              </GlowBadge>
-            </Link>
-          </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+    <section id="actors" className="space-y-4">
+      <div className="flex items-center justify-between gap-4">
+        <div>
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+            {t("featuredCast")}
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             {t("castSubtitle")}
           </p>
         </div>
 
-        {/* View All Actors Link */}
-        <div className="flex items-center gap-3">
-          <Link
-            href={actorsDestination}
-            onClick={handleActorsClick}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 dark:text-rose-400 hover:text-rose-500 transition-colors"
-          >
-            <span>{t("viewAllActors")}</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-      </motion.div>
+        <Link
+          href={actorsDestination}
+          onClick={handleActorsClick}
+          className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600 dark:text-amber-400 hover:text-amber-500 transition-colors shrink-0"
+        >
+          <span>{t("viewAllActors")}</span>
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
+      </div>
 
-      {/* Responsive Grid: 1 col on mobile, 2 col on sm, 4 col on lg */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         {actors.map((actor, idx) => (
           <ActorCard key={actor.id} actor={actor} index={idx} />
         ))}
